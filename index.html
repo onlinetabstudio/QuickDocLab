@@ -1,0 +1,5014 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickDoc Lab (Demo Version) — All-in-One PDF, Word, Excel, PPT & Image Toolkit</title>
+  <meta name="theme-color" content="#4f46e5" />
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #f6f8fc;
+  --bg-elevated: #ffffff;
+  --bg-soft: #eef2f9;
+  --bg-glass: rgba(255, 255, 255, 0.85);
+  --text: #0f172a;
+  --text-muted: #5b677c;
+  --text-subtle: #8391a8;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-soft: rgba(79, 70, 229, 0.1);
+  --accent: #0ea5e9;
+  --success: #10b981;
+  --success-soft: rgba(16, 185, 129, 0.12);
+  --warning: #f59e0b;
+  --warning-soft: rgba(245, 158, 11, 0.14);
+  --danger: #ef4444;
+  --danger-soft: rgba(239, 68, 68, 0.12);
+
+  --cat-pdf: #e11d48;
+  --cat-word: #2563eb;
+  --cat-excel: #059669;
+  --cat-ppt: #ea580c;
+  --cat-image: #7c3aed;
+  --cat-util: #0284c7;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 24px -8px rgba(15, 23, 42, 0.09);
+  --shadow-lg: 0 24px 48px -16px rgba(15, 23, 42, 0.16);
+  --transition: 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --bg-elevated: #111827;
+  --bg-soft: #1e293b;
+  --bg-glass: rgba(17, 24, 39, 0.86);
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-subtle: #64748b;
+  --border: #1f2937;
+  --border-strong: #334155;
+
+  --primary: #6366f1;
+  --primary-hover: #818cf8;
+  --primary-soft: rgba(99, 102, 241, 0.18);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 25px 60px -15px rgba(0, 0, 0, 0.7);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: transparent;
+}
+
+/* Header */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-name-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.brand-name {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.badge-demo {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  background: var(--warning-soft);
+  color: #b45309;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+[data-theme="dark"] .badge-demo {
+  color: #fbbf24;
+}
+
+.brand-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.privacy-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #047857;
+  background: var(--success-soft);
+  padding: 0.38rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+[data-theme="dark"] .privacy-pill {
+  color: #34d399;
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text);
+  transition: var(--transition);
+  position: relative;
+}
+
+.icon-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.history-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+/* Main */
+.main-content {
+  flex: 1;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem 3.5rem;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  padding: 2.25rem 2rem;
+  margin-bottom: 1.75rem;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(79, 70, 229, 0.14), transparent 45%),
+    radial-gradient(circle at 88% 12%, rgba(14, 165, 233, 0.16), transparent 42%),
+    radial-gradient(circle at 70% 90%, rgba(124, 58, 237, 0.1), transparent 45%),
+    var(--bg-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 0.32rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 0.9rem;
+}
+
+.hero h1 {
+  font-size: clamp(1.65rem, 3.2vw, 2.55rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: 0.65rem;
+}
+
+.hero h1 span {
+  background: linear-gradient(135deg, #4f46e5, #0ea5e9 55%, #ec4899);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  max-width: 680px;
+  margin: 0 auto 1.4rem;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+
+.search-wrap {
+  max-width: 580px;
+  margin: 0 auto 1.1rem;
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-subtle);
+  pointer-events: none;
+  display: grid;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.88rem 2.8rem 0.88rem 2.85rem;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  font-size: 0.95rem;
+  box-shadow: var(--shadow-md);
+  outline: none;
+  transition: var(--transition);
+}
+
+.search-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-soft), var(--shadow-md);
+}
+
+.search-clear {
+  position: absolute;
+  right: 0.7rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: none;
+  place-items: center;
+  color: var(--text-muted);
+}
+
+.search-clear:hover {
+  background: var(--bg-soft);
+  color: var(--text);
+}
+
+.quick-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem 1.25rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.quick-stats span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Format Filter Tabs */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.52rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+
+.tab-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.tab-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+}
+
+.tab-count {
+  font-size: 0.7rem;
+  padding: 0.08rem 0.42rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.07);
+}
+
+.tab-btn.active .tab-count {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+[data-theme="dark"] .tab-count {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.results-meta {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Tool Grid */
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+  gap: 1rem;
+}
+
+.tool-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  text-align: left;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  box-shadow: var(--shadow-sm);
+}
+
+.tool-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+}
+
+.tool-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.tool-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #fff;
+}
+
+.cat-pdf .tool-icon { background: linear-gradient(135deg, #f43f5e, #e11d48); }
+.cat-word .tool-icon { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+.cat-excel .tool-icon { background: linear-gradient(135deg, #10b981, #047857); }
+.cat-ppt .tool-icon { background: linear-gradient(135deg, #f97316, #c2410c); }
+.cat-image .tool-icon { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+.cat-utility .tool-icon { background: linear-gradient(135deg, #06b6d4, #0369a1); }
+
+.tool-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.25rem;
+}
+
+.pill {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.16rem 0.45rem;
+  border-radius: 6px;
+}
+
+.pill-live {
+  background: var(--success-soft);
+  color: #047857;
+}
+[data-theme="dark"] .pill-live { color: #34d399; }
+
+.pill-preview {
+  background: var(--warning-soft);
+  color: #b45309;
+}
+[data-theme="dark"] .pill-preview { color: #fbbf24; }
+
+.pill-pro {
+  background: rgba(139, 92, 246, 0.14);
+  color: #6d28d9;
+}
+[data-theme="dark"] .pill-pro { color: #c4b5fd; }
+
+.pill-cat {
+  background: var(--bg-soft);
+  color: var(--text-muted);
+}
+
+.tool-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.tool-desc {
+  font-size: 0.81rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  flex: 1;
+}
+
+.tool-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-top: 0.2rem;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 3rem 1rem;
+  background: var(--bg-elevated);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  color: var(--text-muted);
+}
+
+/* Info Banner */
+.custom-banner {
+  margin-top: 2rem;
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.08), rgba(14, 165, 233, 0.09));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.custom-banner h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+
+.custom-banner p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Footer */
+.app-footer {
+  border-top: 1px solid var(--border);
+  background: var(--bg-elevated);
+  padding: 1.25rem;
+}
+
+.footer-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.creator-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 700;
+  border: 1px solid rgba(79, 70, 229, 0.22);
+}
+
+/* Modal / Workspace */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.62);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-backdrop.open {
+  display: flex;
+  animation: fadeIn 0.16s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.workspace-modal {
+  width: 100%;
+  max-width: 960px;
+  max-height: 92vh;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slideUp 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-header {
+  padding: 1rem 1.35rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.modal-title-group h2 {
+  font-size: 1.12rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.modal-title-group p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.modal-body {
+  padding: 1.25rem 1.35rem;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* Dropzone */
+.dropzone {
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.25rem;
+  text-align: center;
+  background: var(--bg);
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.dropzone:hover, .dropzone.dragover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.dropzone-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 0.75rem;
+  border-radius: 14px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+}
+
+.dropzone h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.dropzone p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.dropzone-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.62rem 1.1rem;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-success {
+  background: var(--success);
+  color: #fff;
+}
+
+.btn-success:hover:not(:disabled) {
+  filter: brightness(0.94);
+}
+
+.btn-secondary {
+  background: var(--bg-soft);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--border-strong);
+}
+
+.btn-danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.btn-sm {
+  padding: 0.42rem 0.78rem;
+  font-size: 0.78rem;
+  border-radius: 8px;
+}
+
+/* Forms & Options */
+.options-panel {
+  margin-top: 1rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.85rem;
+}
+
+.field label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.field input[type="text"],
+.field input[type="number"],
+.field input[type="password"],
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.56rem 0.72rem;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  font-size: 0.86rem;
+  outline: none;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.field input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+}
+
+.field input[type="color"] {
+  width: 100%;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  padding: 2px;
+  cursor: pointer;
+}
+
+/* File list */
+.file-list {
+  margin-top: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.file-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.62rem 0.85rem;
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  font-size: 0.84rem;
+}
+
+.file-item-info {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.file-item-name {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-item-size {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+/* Thumbnails Grid (Organizer) */
+.thumb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+
+.thumb-card {
+  background: var(--bg-elevated);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  padding: 0.45rem;
+  text-align: center;
+  position: relative;
+  cursor: grab;
+  transition: var(--transition);
+}
+
+.thumb-card.dragging {
+  opacity: 0.45;
+  border-color: var(--primary);
+}
+
+.thumb-card.removed {
+  opacity: 0.35;
+  border-color: var(--danger);
+  filter: grayscale(1);
+}
+
+.thumb-card img {
+  width: 100%;
+  height: 120px;
+  object-fit: contain;
+  background: #f8fafc;
+  border-radius: 6px;
+}
+
+.thumb-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  margin-top: 0.3rem;
+}
+
+.thumb-controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-top: 0.3rem;
+}
+
+.thumb-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--bg-soft);
+  color: var(--text);
+  font-size: 0.7rem;
+  display: grid;
+  place-items: center;
+}
+
+.thumb-btn:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* Progress & Result */
+.progress-wrap {
+  margin-top: 1rem;
+  display: none;
+}
+
+.progress-wrap.show {
+  display: block;
+}
+
+.progress-bar-bg {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  transition: width 0.25s ease;
+}
+
+.progress-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.35rem;
+  font-weight: 500;
+}
+
+.result-box {
+  margin-top: 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  background: var(--success-soft);
+  padding: 1rem;
+}
+
+.result-box.warn {
+  border-color: rgba(245, 158, 11, 0.4);
+  background: var(--warning-soft);
+}
+
+.result-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.size-compare {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--bg-elevated);
+  padding: 0.3rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.preview-area {
+  margin-top: 0.75rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem;
+  max-height: 360px;
+  overflow: auto;
+}
+
+.preview-area img, .preview-area canvas {
+  max-width: 100%;
+  border-radius: 6px;
+  display: block;
+  margin: 0 auto;
+}
+
+.preview-area pre, .preview-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 0.82rem;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+/* Data table */
+.data-table-wrap {
+  max-height: 320px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-elevated);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.data-table th, .data-table td {
+  padding: 0.48rem 0.65rem;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.data-table th {
+  position: sticky;
+  top: 0;
+  background: var(--bg-soft);
+  font-weight: 700;
+}
+
+/* Signature / Canvas editor */
+.draw-stage {
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: #fff;
+  overflow: auto;
+  text-align: center;
+  padding: 0.5rem;
+}
+
+.draw-stage canvas {
+  border: 1px dashed #cbd5e1;
+  cursor: crosshair;
+  max-width: 100%;
+  touch-action: none;
+}
+
+/* History Drawer */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 120;
+  display: none;
+}
+
+.drawer-backdrop.open { display: block; }
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 340px;
+  max-width: 92vw;
+  height: 100vh;
+  background: var(--bg-elevated);
+  border-left: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  z-index: 121;
+  transform: translateX(100%);
+  transition: transform 0.22s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer.open { transform: translateX(0); }
+
+.drawer-header {
+  padding: 1rem 1.15rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.drawer-body {
+  padding: 1rem 1.15rem;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.history-card {
+  padding: 0.7rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 0.8rem;
+}
+
+.history-card strong {
+  display: block;
+  margin-bottom: 0.15rem;
+}
+
+.history-card span {
+  color: var(--text-muted);
+  font-size: 0.73rem;
+}
+
+/* Toasts */
+.toast-container {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.toast {
+  background: var(--text);
+  color: var(--bg);
+  padding: 0.68rem 1rem;
+  border-radius: 10px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  animation: slideUp 0.18s ease;
+}
+
+/* Diff view */
+.diff-box {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+.diff-add { background: rgba(16, 185, 129, 0.2); padding: 1px 4px; border-radius: 4px; }
+.diff-rem { background: rgba(239, 68, 68, 0.2); text-decoration: line-through; padding: 1px 4px; border-radius: 4px; }
+
+.action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  align-items: center;
+}
+
+.notice-inline {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  background: var(--warning-soft);
+  color: #92400e;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  margin-bottom: 0.85rem;
+}
+
+[data-theme="dark"] .notice-inline {
+  color: #fcd34d;
+}
+
+@media (max-width: 720px) {
+  .privacy-pill { display: none; }
+  .hero { padding: 1.5rem 1rem; }
+  .modal-body { padding: 1rem; }
+  .workspace-modal { max-height: 96vh; }
+}
+
+</style>
+
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+  <!-- Client-side Document & Media Libraries -->
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0" title="Back to all tools">
+        <div class="brand-logo">
+          <i data-lucide="layers" style="width:22px;height:22px;"></i>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name-row">
+            <span class="brand-name">QuickDoc Lab</span>
+            <span class="badge-demo">Demo Version</span>
+          </div>
+          <span class="brand-sub">All-in-One Document Suite • Created by Vicky</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="privacy-pill" title="Files are processed locally inside your browser">
+          <i data-lucide="shield-check" style="width:14px;height:14px;"></i>
+          100% Browser-Side & Private
+        </span>
+        <button class="btn btn-primary btn-sm" id="installAppBtn" style="display:none;" title="Install QuickDoc Lab as a Desktop/Mobile App">
+          <i data-lucide="download" style="width:15px;height:15px;"></i>
+          Install App
+        </button>
+        <button class="icon-btn" id="historyToggleBtn" title="Recent Activity" aria-label="Recent Activity">
+          <i data-lucide="history" style="width:18px;height:18px;"></i>
+          <span class="history-dot" id="historyCount" style="display:none;">0</span>
+        </button>
+        <button class="icon-btn" id="themeToggleBtn" title="Toggle Dark/Light Mode" aria-label="Toggle Theme">
+          <i data-lucide="moon" id="themeIcon" style="width:18px;height:18px;"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="main-content">
+    <section class="hero">
+      <div class="hero-eyebrow">
+        <i data-lucide="sparkles" style="width:14px;height:14px;"></i>
+        Interactive Client Demo — PDF • Word • Excel • PowerPoint • Images
+      </div>
+      <h1>Every Document Tool You Need,<br /><span>In One Fast Workspace.</span></h1>
+      <p>
+        Merge, split, compress, OCR, resize, watermark, convert, clean Excel sheets,
+        build PPT decks, and print passport photos — right in your browser with sample files ready to test.
+      </p>
+
+      <div class="search-wrap">
+        <span class="search-icon"><i data-lucide="search" style="width:18px;height:18px;"></i></span>
+        <input
+          type="text"
+          id="toolSearch"
+          class="search-input"
+          placeholder="Search tools... (e.g., merge, OCR, compress, watermark, passport, Excel)"
+          autocomplete="off"
+        />
+        <button class="search-clear" id="searchClear" aria-label="Clear search">
+          <i data-lucide="x" style="width:16px;height:16px;"></i>
+        </button>
+      </div>
+
+      <div class="quick-stats">
+        <span><i data-lucide="check-circle-2" style="width:14px;height:14px;color:var(--success);"></i> 49 Integrated Tools</span>
+        <span><i data-lucide="zap" style="width:14px;height:14px;color:var(--warning);"></i> Instant Client-Side Engine</span>
+        <span><i data-lucide="flask-conical" style="width:14px;height:14px;color:var(--primary);"></i> Sample Files Included</span>
+        <span><i data-lucide="badge-check" style="width:14px;height:14px;color:var(--accent);"></i> Demo Build by Vicky</span>
+      </div>
+    </section>
+
+    <section class="filter-bar">
+      <div class="tabs" id="categoryTabs"></div>
+      <div class="results-meta" id="resultsMeta"></div>
+    </section>
+
+    <section class="tools-grid" id="toolsGrid"></section>
+
+    <section class="custom-banner">
+      <div>
+        <h3>Need custom branding, backend server engines, or extra modules?</h3>
+        <p>This is a <strong>Demo Version</strong> of QuickDoc Lab showcasing core workflows. Server-grade conversions, AI summaries, user accounts &amp; payment plans can be added in the final build.</p>
+      </div>
+      <button class="btn btn-primary" id="openHubBtn">
+        <i data-lucide="wand-2" style="width:16px;height:16px;"></i>
+        Try Universal File Hub
+      </button>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>QuickDoc Lab</strong> (Demo Version) — Not a final production release. All files stay on your device.
+      </div>
+      <div class="creator-badge">
+        <i data-lucide="code-2" style="width:15px;height:15px;"></i>
+        Created by Vicky
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tool Workspace Modal -->
+  <div class="modal-backdrop" id="workspaceBackdrop" aria-hidden="true">
+    <div class="workspace-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="tool-icon" id="modalIcon" style="width:40px;height:40px;"></div>
+          <div>
+            <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+              <h2 id="modalTitle">Tool Name</h2>
+              <span class="pill" id="modalModeBadge"></span>
+            </div>
+            <p id="modalDesc">Tool description</p>
+          </div>
+        </div>
+        <button class="icon-btn" id="closeModalBtn" aria-label="Close workspace">
+          <i data-lucide="x" style="width:18px;height:18px;"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Session History Drawer -->
+  <div class="drawer-backdrop" id="historyBackdrop"></div>
+  <aside class="drawer" id="historyDrawer" aria-label="Recent Activity">
+    <div class="drawer-header">
+      <div style="display:flex;align-items:center;gap:0.5rem;">
+        <i data-lucide="history" style="width:18px;height:18px;color:var(--primary);"></i>
+        <strong>Recent Session Activity</strong>
+      </div>
+      <button class="icon-btn" id="closeHistoryBtn" aria-label="Close history">
+        <i data-lucide="x" style="width:16px;height:16px;"></i>
+      </button>
+    </div>
+    <div class="drawer-body" id="historyList"></div>
+  </aside>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- App Scripts (ordered for zero-build compatibility) -->
+<script>
+// ===== js/tools-data.js =====
+// QuickDoc Lab (Demo Version) — Tool Catalog
+// Created by Vicky
+
+window.TOOLS_CATALOG = [
+  // ================= PDF TOOLS =================
+  {
+    id: 'pdf-merge',
+    name: 'Merge PDF',
+    desc: 'Combine multiple PDF files into one single organized document.',
+    category: 'pdf',
+    icon: 'files',
+    mode: 'live',
+    accept: '.pdf',
+    multiple: true
+  },
+  {
+    id: 'pdf-split',
+    name: 'Split PDF',
+    desc: 'Extract specific pages or ranges (e.g., 1-3, 5) into a new PDF.',
+    category: 'pdf',
+    icon: 'scissors',
+    mode: 'live',
+    accept: '.pdf',
+    multiple: false
+  },
+  {
+    id: 'pdf-organize',
+    name: 'Organize & Reorder',
+    desc: 'Drag-and-drop page thumbnails to reorder, rotate, or delete pages.',
+    category: 'pdf',
+    icon: 'layout-grid',
+    mode: 'live',
+    accept: '.pdf',
+    multiple: false
+  },
+  {
+    id: 'pdf-remove-pages',
+    name: 'Remove Pages',
+    desc: 'Quickly delete unwanted pages from any PDF document.',
+    category: 'pdf',
+    icon: 'file-minus',
+    mode: 'live',
+    accept: '.pdf',
+    multiple: false
+  },
+  {
+    id: 'pdf-rotate',
+    name: 'Rotate PDF',
+    desc: 'Rotate all or selected PDF pages by 90°, 180°, or 270°.',
+    category: 'pdf',
+    icon: 'rotate-cw',
+    mode: 'live',
+    accept: '.pdf',
+    multiple: false
+  },
+  {
+    id: 'pdf-page-numbers',
+    name: 'Add Page Numbers',
+    desc: 'Insert customizable page numbers with position, format & font size.',
+    category: 'pdf',
+    icon: 'hash',
+    mode: 'live',
+    accept: '.pdf',
+    multiple: false
+  },
+  {
+    id: 'pdf-header-footer',
+    name: 'Header & Footer',
+    desc: 'Add company name, title, date, or custom text on every PDF page.',
+    category: 'pdf',
+    icon: 'panel-top',
+    mode: 'live',
+    accept: '.pdf',
+    multiple: false
+  },
+  {
+    id: 'pdf-compress',
+    name: 'Compress PDF',
+    desc: 'Reduce PDF file size with Low/Medium/High quality or target KB limit.',
+    category: 'pdf',
+    icon: 'minimize-2',
+    mode: 'live',
+    accept: '.pdf',
+    multiple: false
+  },
+  {
+    id: 'pdf-resize',
+    name: 'Resize PDF Pages',
+    desc: 'Convert PDF pages to A4, Letter, Legal, A5, or custom dimensions.',
+    category: 'pdf',
+    icon: 'scaling',
+    mode: 'live',
+    accept: '.pdf',
+    multiple: false
+  },
+  {
+    id: 'pdf-watermark-add',
+    name: 'Add Watermark (PDF)',
+    desc: 'Stamp diagonal or centered text watermark with opacity & angle control.',
+    category: 'pdf',
+    icon: 'stamp',
+    mode: 'live',
+    accept: '.pdf',
+    multiple: false
+  },
+  {
+    id: 'pdf-watermark-remove',
+    name: 'Remove Watermark',
+    desc: 'Mask/clean watermark area or inspect watermark layers (Demo Preview).',
+    category: 'pdf',
+    icon: 'eraser',
+    mode: 'preview',
+    accept: '.pdf',
+    multiple: false
+  },
+  {
+    id: 'pdf-edit',
+    name: 'Edit / Annotate PDF',
+    desc: 'Add text notes, whiteout/redact boxes, or freehand marks onto pages.',
+    category: 'pdf',
+    icon: 'pen-tool',
+    mode: 'live',
+    accept: '.pdf',
+    multiple: false
+  },
+  {
+    id: 'pdf-redact',
+    name: 'Redact Sensitive Info',
+    desc: 'Draw blackout boxes over phone, PAN, Aadhaar, or private details.',
+    category: 'pdf',
+    icon: 'shield-alert',
+    mode: 'live',
+    accept: '.pdf',
+    multiple: false
+  },
+  {
+    id: 'pdf-sign',
+    name: 'Sign PDF',
+    desc: 'Draw or type your signature and stamp it directly onto your PDF.',
+    category: 'pdf',
+    icon: 'signature',
+    mode: 'live',
+    accept: '.pdf',
+    multiple: false
+  },
+  {
+    id: 'pdf-flatten',
+    name: 'Flatten PDF',
+    desc: 'Lock form fields and annotations into flat non-editable pages.',
+    category: 'pdf',
+    icon: 'layers',
+    mode: 'live',
+    accept: '.pdf',
+    multiple: false
+  },
+  {
+    id: 'pdf-lock',
+    name: 'Lock PDF (Password)',
+    desc: 'Protect sensitive PDFs with password security (Server Engine Preview).',
+    category: 'pdf',
+    icon: 'lock',
+    mode: 'preview',
+    accept: '.pdf',
+    multiple: false
+  },
+  {
+    id: 'pdf-unlock',
+    name: 'Unlock PDF',
+    desc: 'Remove password protection when you know the original password.',
+    category: 'pdf',
+    icon: 'unlock',
+    mode: 'preview',
+    accept: '.pdf',
+    multiple: false
+  },
+  {
+    id: 'pdf-metadata',
+    name: 'PDF Metadata Editor',
+    desc: 'View and update Title, Author, Subject, Keywords & Creator metadata.',
+    category: 'pdf',
+    icon: 'file-cog',
+    mode: 'live',
+    accept: '.pdf',
+    multiple: false
+  },
+  {
+    id: 'pdf-to-image',
+    name: 'PDF to Images',
+    desc: 'Export PDF pages as crisp JPG or PNG files inside a single ZIP.',
+    category: 'pdf',
+    icon: 'image-down',
+    mode: 'live',
+    accept: '.pdf',
+    multiple: false
+  },
+  {
+    id: 'pdf-ocr',
+    name: 'PDF OCR (Extract Text)',
+    desc: 'Extract readable text from scanned or image-based PDF pages.',
+    category: 'pdf',
+    icon: 'scan-text',
+    mode: 'live',
+    accept: '.pdf',
+    multiple: false
+  },
+  {
+    id: 'text-to-pdf',
+    name: 'Text / Markdown to PDF',
+    desc: 'Create clean formatted PDFs instantly from notes, HTML, or Markdown.',
+    category: 'pdf',
+    icon: 'file-plus-2',
+    mode: 'live',
+    accept: '.txt,.md,.html',
+    multiple: false
+  },
+
+  // ================= WORD TOOLS =================
+  {
+    id: 'word-to-pdf',
+    name: 'Word to PDF',
+    desc: 'Convert .docx documents into clean printable PDF files in browser.',
+    category: 'word',
+    icon: 'file-text',
+    mode: 'live',
+    accept: '.docx,.txt',
+    multiple: false
+  },
+  {
+    id: 'pdf-to-word',
+    name: 'PDF to Word',
+    desc: 'Extract PDF text into a downloadable Word-compatible .doc file.',
+    category: 'word',
+    icon: 'file-type-2',
+    mode: 'preview',
+    accept: '.pdf',
+    multiple: false
+  },
+  {
+    id: 'word-to-text',
+    name: 'Word to Text / HTML',
+    desc: 'Convert .docx to plain .txt, clean .html, or Markdown format.',
+    category: 'word',
+    icon: 'code-2',
+    mode: 'live',
+    accept: '.docx',
+    multiple: false
+  },
+  {
+    id: 'word-stats',
+    name: 'Word Counter & Preview',
+    desc: 'Read .docx files with live word count, characters & reading time.',
+    category: 'word',
+    icon: 'bar-chart-3',
+    mode: 'live',
+    accept: '.docx,.txt',
+    multiple: false
+  },
+  {
+    id: 'word-merge',
+    name: 'Merge Word Docs',
+    desc: 'Combine text from multiple .docx files into one clean document.',
+    category: 'word',
+    icon: 'combine',
+    mode: 'live',
+    accept: '.docx,.txt',
+    multiple: true
+  },
+
+  // ================= EXCEL TOOLS =================
+  {
+    id: 'excel-viewer',
+    name: 'Excel Viewer & Cleaner',
+    desc: 'Open .xlsx/.csv, remove blank rows, duplicates & trim extra spaces.',
+    category: 'excel',
+    icon: 'table',
+    mode: 'live',
+    accept: '.xlsx,.xls,.csv',
+    multiple: false
+  },
+  {
+    id: 'excel-to-csv-json',
+    name: 'Excel ↔ CSV / JSON',
+    desc: 'Convert spreadsheets between Excel (.xlsx), CSV, and JSON instantly.',
+    category: 'excel',
+    icon: 'arrow-left-right',
+    mode: 'live',
+    accept: '.xlsx,.xls,.csv,.json',
+    multiple: false
+  },
+  {
+    id: 'excel-to-pdf',
+    name: 'Excel to PDF',
+    desc: 'Export spreadsheet tables into a neat landscape or portrait PDF.',
+    category: 'excel',
+    icon: 'file-spreadsheet',
+    mode: 'live',
+    accept: '.xlsx,.xls,.csv',
+    multiple: false
+  },
+  {
+    id: 'excel-merge',
+    name: 'Merge Excel Files',
+    desc: 'Combine multiple Excel/CSV files into one multi-sheet workbook.',
+    category: 'excel',
+    icon: 'sheet',
+    mode: 'live',
+    accept: '.xlsx,.xls,.csv',
+    multiple: true
+  },
+  {
+    id: 'pdf-to-excel',
+    name: 'PDF to Excel (CSV)',
+    desc: 'Extract tabular text lines from PDF into an Excel-ready CSV file.',
+    category: 'excel',
+    icon: 'grid-3x3',
+    mode: 'preview',
+    accept: '.pdf',
+    multiple: false
+  },
+
+  // ================= POWERPOINT TOOLS =================
+  {
+    id: 'images-to-ppt',
+    name: 'Images to PPTX',
+    desc: 'Turn multiple images into a ready-to-present PowerPoint (.pptx) deck.',
+    category: 'ppt',
+    icon: 'presentation',
+    mode: 'live',
+    accept: 'image/*',
+    multiple: true
+  },
+  {
+    id: 'pdf-to-ppt',
+    name: 'PDF to PowerPoint',
+    desc: 'Convert each PDF page into a crisp slide inside a .pptx presentation.',
+    category: 'ppt',
+    icon: 'monitor-play',
+    mode: 'live',
+    accept: '.pdf',
+    multiple: false
+  },
+  {
+    id: 'ppt-to-pdf',
+    name: 'PPT to PDF',
+    desc: 'Server-grade PowerPoint slide rendering to PDF (Demo Preview).',
+    category: 'ppt',
+    icon: 'projector',
+    mode: 'preview',
+    accept: '.pptx,.ppt',
+    multiple: false
+  },
+  {
+    id: 'ppt-info',
+    name: 'PPTX Slide Inspector',
+    desc: 'Inspect slide count, extracted slide text & assets from a .pptx file.',
+    category: 'ppt',
+    icon: 'search-code',
+    mode: 'live',
+    accept: '.pptx',
+    multiple: false
+  },
+
+  // ================= IMAGE TOOLS =================
+  {
+    id: 'image-ocr',
+    name: 'Image to Text (OCR)',
+    desc: 'Extract text from photos/screenshots using AI OCR (copy or .txt).',
+    category: 'image',
+    icon: 'scan-text',
+    mode: 'live',
+    accept: 'image/*',
+    multiple: false
+  },
+  {
+    id: 'image-to-pdf',
+    name: 'Image to PDF',
+    desc: 'Combine JPG, PNG, or WebP images into a clean printable PDF.',
+    category: 'image',
+    icon: 'image-plus',
+    mode: 'live',
+    accept: 'image/*',
+    multiple: true
+  },
+  {
+    id: 'image-compress',
+    name: 'Image Compressor',
+    desc: 'Compress images with quality slider OR exact KB target (e.g. 100 KB).',
+    category: 'image',
+    icon: 'minimize',
+    mode: 'live',
+    accept: 'image/*',
+    multiple: false
+  },
+  {
+    id: 'image-resize',
+    name: 'Image Resizer',
+    desc: 'Resize images by px, %, or presets (Instagram, YouTube, Passport, A4).',
+    category: 'image',
+    icon: 'maximize-2',
+    mode: 'live',
+    accept: 'image/*',
+    multiple: false
+  },
+  {
+    id: 'image-convert',
+    name: 'Image Format Converter',
+    desc: 'Batch convert JPG ↔ PNG ↔ WebP and download all together as a ZIP.',
+    category: 'image',
+    icon: 'refresh-cw',
+    mode: 'live',
+    accept: 'image/*',
+    multiple: true
+  },
+  {
+    id: 'image-crop-rotate',
+    name: 'Rotate, Flip & Crop',
+    desc: 'Rotate 90°, flip horizontally/vertically, or crop image ratios easily.',
+    category: 'image',
+    icon: 'crop',
+    mode: 'live',
+    accept: 'image/*',
+    multiple: false
+  },
+  {
+    id: 'image-watermark',
+    name: 'Watermark Image',
+    desc: 'Add custom text watermark with color, opacity, size & position.',
+    category: 'image',
+    icon: 'copyright',
+    mode: 'live',
+    accept: 'image/*',
+    multiple: false
+  },
+  {
+    id: 'passport-photo',
+    name: 'Passport Photo A4 Sheet',
+    desc: 'Create an A4 printable sheet with 6, 8, or 12 passport-size photos.',
+    category: 'image',
+    icon: 'id-card',
+    mode: 'live',
+    accept: 'image/*',
+    multiple: false
+  },
+  {
+    id: 'image-bg-remove',
+    name: 'AI Remove Background',
+    desc: 'One-click smart background removal (Pro / Server API Preview).',
+    category: 'image',
+    icon: 'sparkles',
+    mode: 'pro',
+    accept: 'image/*',
+    multiple: false
+  },
+
+  // ================= UTILITIES =================
+  {
+    id: 'zip-creator',
+    name: 'ZIP Creator & Extractor',
+    desc: 'Bundle multiple files into a ZIP or inspect & extract existing ZIPs.',
+    category: 'utility',
+    icon: 'archive',
+    mode: 'live',
+    accept: '*/*',
+    multiple: true
+  },
+  {
+    id: 'compare-diff',
+    name: 'Compare Text / Docs',
+    desc: 'Compare two text or document snippets side-by-side with highlights.',
+    category: 'utility',
+    icon: 'git-compare',
+    mode: 'live',
+    accept: '.txt,.md,.csv',
+    multiple: false
+  },
+  {
+    id: 'qr-generator',
+    name: 'QR Code Generator',
+    desc: 'Generate high-resolution QR codes for URLs, UPI, text, or contact.',
+    category: 'utility',
+    icon: 'qr-code',
+    mode: 'live',
+    accept: '',
+    multiple: false
+  },
+  {
+    id: 'universal-hub',
+    name: 'Universal Converter Hub',
+    desc: 'Drop any file to automatically see all supported conversion tools.',
+    category: 'utility',
+    icon: 'wand-2',
+    mode: 'live',
+    accept: '*/*',
+    multiple: false
+  },
+  {
+    id: 'ai-roadmap',
+    name: 'AI Summarize & Translate',
+    desc: 'Upcoming Pro AI add-ons for summarizing & translating documents.',
+    category: 'utility',
+    icon: 'bot',
+    mode: 'pro',
+    accept: '',
+    multiple: false
+  }
+];
+
+window.CATEGORY_META = {
+  all: { label: 'All Tools', icon: 'layout-grid' },
+  pdf: { label: 'PDF', icon: 'file-text' },
+  word: { label: 'Word', icon: 'file-type-2' },
+  excel: { label: 'Excel', icon: 'sheet' },
+  ppt: { label: 'PowerPoint', icon: 'presentation' },
+  image: { label: 'Images', icon: 'image' },
+  utility: { label: 'Utilities', icon: 'wrench' }
+};
+
+
+// ===== js/ui-helpers.js =====
+// Shared UI & File Helpers for QuickDoc Lab
+// Created by Vicky
+
+if (window.pdfjsLib) {
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+}
+
+window.QD = {
+  history: [],
+
+  refreshIcons() {
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  },
+
+  toast(msg) {
+    const container = document.getElementById('toastContainer');
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = msg;
+    container.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(8px)';
+      el.style.transition = 'all 0.2s ease';
+      setTimeout(() => el.remove(), 220);
+    }, 2800);
+  },
+
+  formatBytes(bytes) {
+    if (!bytes || bytes <= 0) return '0 B';
+    const k = 1024;
+    const sizes = ['B', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return `${(bytes / Math.pow(k, i)).toFixed(i === 0 ? 0 : 1)} ${sizes[i]}`;
+  },
+
+  downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      URL.revokeObjectURL(url);
+      a.remove();
+    }, 1000);
+    this.toast(`Downloaded: ${filename}`);
+  },
+
+  downloadText(text, filename, mime = 'text/plain;charset=utf-8') {
+    this.downloadBlob(new Blob([text], { type: mime }), filename);
+  },
+
+  addHistory(toolName, detail, sizeInfo = '') {
+    this.history.unshift({
+      toolName,
+      detail,
+      sizeInfo,
+      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    });
+    if (this.history.length > 25) this.history.pop();
+    const badge = document.getElementById('historyCount');
+    if (badge) {
+      badge.textContent = this.history.length;
+      badge.style.display = this.history.length ? 'grid' : 'none';
+    }
+    this.renderHistory();
+  },
+
+  renderHistory() {
+    const list = document.getElementById('historyList');
+    if (!list) return;
+    if (!this.history.length) {
+      list.innerHTML = `<div style="text-align:center;color:var(--text-muted);padding:2rem 0.5rem;font-size:0.84rem;">No activity yet. Run any tool to see your recent processed files here.</div>`;
+      return;
+    }
+    list.innerHTML = this.history.map(item => `
+      <div class="history-card">
+        <strong>${this.escapeHtml(item.toolName)}</strong>
+        <div>${this.escapeHtml(item.detail)}</div>
+        <span>${item.time}${item.sizeInfo ? ` • ${this.escapeHtml(item.sizeInfo)}` : ''}</span>
+      </div>
+    `).join('');
+  },
+
+  escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  },
+
+  createProgress(container) {
+    const wrap = document.createElement('div');
+    wrap.className = 'progress-wrap';
+    wrap.innerHTML = `
+      <div class="progress-bar-bg"><div class="progress-bar-fill"></div></div>
+      <div class="progress-label">Preparing...</div>
+    `;
+    container.appendChild(wrap);
+    const fill = wrap.querySelector('.progress-bar-fill');
+    const label = wrap.querySelector('.progress-label');
+    return {
+      show(pct, text) {
+        wrap.classList.add('show');
+        fill.style.width = `${Math.max(4, Math.min(100, pct))}%`;
+        if (text) label.textContent = text;
+      },
+      hide() {
+        wrap.classList.remove('show');
+      }
+    };
+  },
+
+  buildDropzone({ accept, multiple, label, onFiles, onSample, sampleLabel }) {
+    const wrap = document.createElement('div');
+    wrap.className = 'dropzone';
+    const uid = 'inp_' + Math.random().toString(36).slice(2, 8);
+    wrap.innerHTML = `
+      <div class="dropzone-icon"><i data-lucide="upload-cloud" style="width:26px;height:26px;"></i></div>
+      <h3>${label || (multiple ? 'Drop files here or click to browse' : 'Drop a file here or click to browse')}</h3>
+      <p>Accepted: <strong>${accept || 'Any file'}</strong> • Processed locally in your browser</p>
+      <div class="dropzone-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-pick>
+          <i data-lucide="folder-open" style="width:15px;height:15px;"></i>
+          Choose File${multiple ? 's' : ''}
+        </button>
+        ${onSample ? `
+          <button type="button" class="btn btn-secondary btn-sm" data-sample>
+            <i data-lucide="flask-conical" style="width:15px;height:15px;"></i>
+            ${sampleLabel || 'Try with Sample File'}
+          </button>
+        ` : ''}
+      </div>
+      <input type="file" id="${uid}" accept="${accept || ''}" ${multiple ? 'multiple' : ''} style="display:none;" />
+    `;
+    const input = wrap.querySelector('input');
+    const pickBtn = wrap.querySelector('[data-pick]');
+    const sampleBtn = wrap.querySelector('[data-sample]');
+
+    pickBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      input.click();
+    });
+    wrap.addEventListener('click', () => input.click());
+    if (sampleBtn) {
+      sampleBtn.addEventListener('click', async e => {
+        e.stopPropagation();
+        sampleBtn.disabled = true;
+        try {
+          const files = await onSample();
+          if (files && files.length) onFiles(files);
+        } catch (err) {
+          this.toast('Sample error: ' + err.message);
+        } finally {
+          sampleBtn.disabled = false;
+        }
+      });
+    }
+    input.addEventListener('change', () => {
+      if (input.files && input.files.length) onFiles(Array.from(input.files));
+      input.value = '';
+    });
+    ['dragenter', 'dragover'].forEach(ev =>
+      wrap.addEventListener(ev, e => {
+        e.preventDefault();
+        wrap.classList.add('dragover');
+      })
+    );
+    ['dragleave', 'drop'].forEach(ev =>
+      wrap.addEventListener(ev, e => {
+        e.preventDefault();
+        wrap.classList.remove('dragover');
+      })
+    );
+    wrap.addEventListener('drop', e => {
+      const files = Array.from(e.dataTransfer.files || []);
+      if (files.length) onFiles(files);
+    });
+    setTimeout(() => this.refreshIcons(), 0);
+    return wrap;
+  },
+
+  renderFileList(container, files, onRemove) {
+    container.innerHTML = '';
+    files.forEach((f, idx) => {
+      const item = document.createElement('div');
+      item.className = 'file-item';
+      item.innerHTML = `
+        <div class="file-item-info">
+          <i data-lucide="file" style="width:16px;height:16px;color:var(--primary);flex-shrink:0;"></i>
+          <span class="file-item-name" title="${this.escapeHtml(f.name)}">${this.escapeHtml(f.name)}</span>
+          <span class="file-item-size">(${this.formatBytes(f.size)})</span>
+        </div>
+        ${onRemove ? `<button class="thumb-btn" title="Remove"><i data-lucide="x" style="width:13px;height:13px;"></i></button>` : ''}
+      `;
+      if (onRemove) {
+        item.querySelector('button').addEventListener('click', () => onRemove(idx));
+      }
+      container.appendChild(item);
+    });
+    this.refreshIcons();
+  },
+
+  showResult(container, { title, blob, filename, originalSize, extraHtml, warn }) {
+    const savings = originalSize && blob ? Math.round((1 - blob.size / originalSize) * 100) : null;
+    const box = document.createElement('div');
+    box.className = `result-box${warn ? ' warn' : ''}`;
+    box.innerHTML = `
+      <div class="result-header">
+        <div>
+          <strong>${this.escapeHtml(title || 'Done! Your file is ready.')}</strong>
+          ${originalSize && blob ? `
+            <div class="size-compare" style="margin-top:0.35rem;">
+              <span>${this.formatBytes(originalSize)}</span>
+              <span>→</span>
+              <span>${this.formatBytes(blob.size)}</span>
+              ${savings !== null ? `<span style="color:${savings >= 0 ? 'var(--success)' : 'var(--warning)'};">(${savings >= 0 ? '-' + savings + '%' : '+' + Math.abs(savings) + '%'})</span>` : ''}
+            </div>
+          ` : ''}
+        </div>
+        ${blob ? `
+          <button type="button" class="btn btn-success btn-sm" data-dl>
+            <i data-lucide="download" style="width:15px;height:15px;"></i>
+            Download ${this.escapeHtml(filename || 'file')}
+          </button>
+        ` : ''}
+      </div>
+      ${extraHtml || ''}
+    `;
+    if (blob) {
+      box.querySelector('[data-dl]').addEventListener('click', () => this.downloadBlob(blob, filename));
+    }
+    container.innerHTML = '';
+    container.appendChild(box);
+    this.refreshIcons();
+  },
+
+  // Parse page ranges like "1-3, 5, 7-8" -> [0,1,2,4,6,7]
+  parsePageRange(input, totalPages) {
+    if (!input || !input.trim()) {
+      return Array.from({ length: totalPages }, (_, i) => i);
+    }
+    const set = new Set();
+    input.split(',').forEach(part => {
+      const p = part.trim();
+      if (!p) return;
+      if (p.includes('-')) {
+        const [a, b] = p.split('-').map(n => parseInt(n.trim(), 10));
+        if (!isNaN(a) && !isNaN(b)) {
+          const start = Math.max(1, Math.min(a, b));
+          const end = Math.min(totalPages, Math.max(a, b));
+          for (let i = start; i <= end; i++) set.add(i - 1);
+        }
+      } else {
+        const n = parseInt(p, 10);
+        if (!isNaN(n) && n >= 1 && n <= totalPages) set.add(n - 1);
+      }
+    });
+    return Array.from(set).sort((a, b) => a - b);
+  },
+
+  // Sample PDF Generator (3 pages)
+  async makeSamplePdf(title = 'QuickDoc Lab Demo', pages = 3) {
+    const { PDFDocument, StandardFonts, rgb } = PDFLib;
+    const doc = await PDFDocument.create();
+    const font = await doc.embedFont(StandardFonts.HelveticaBold);
+    const bodyFont = await doc.embedFont(StandardFonts.Helvetica);
+
+    for (let i = 1; i <= pages; i++) {
+      const page = doc.addPage([595, 842]);
+      page.drawRectangle({ x: 0, y: 760, width: 595, height: 82, color: rgb(0.31, 0.27, 0.9) });
+      page.drawText(`${title} — Page ${i}`, { x: 44, y: 794, size: 22, font, color: rgb(1, 1, 1) });
+      page.drawText('Sample Document • Created by Vicky', { x: 44, y: 772, size: 11, font: bodyFont, color: rgb(0.88, 0.92, 1) });
+
+      page.drawText(`Section ${i}: Overview & Demo Content`, { x: 44, y: 700, size: 16, font, color: rgb(0.08, 0.1, 0.18) });
+      const lines = [
+        'This sample PDF was generated directly inside your browser for instant testing.',
+        'You can test Merge, Split, Reorder, Rotate, Remove Pages, Add Page Numbers,',
+        'Header/Footer, Watermark, Resize, Compress, Flatten, Sign, Redact, and OCR.',
+        '',
+        'Client Demo Highlights:',
+        '• 100% private browser-side processing',
+        '• Multi-format support: PDF, Word, Excel, PowerPoint, Images',
+        '• Built with a clean SaaS dashboard UI by Vicky',
+        '',
+        `Reference Invoice Table — Item #${i}01 | Qty: ${i * 2} | Amount: Rs. ${i * 1450}.00`,
+        `Reference Invoice Table — Item #${i}02 | Qty: ${i + 1} | Amount: Rs. ${i * 890}.00`,
+      ];
+      lines.forEach((line, idx) => {
+        page.drawText(line, { x: 44, y: 660 - idx * 24, size: 12, font: bodyFont, color: rgb(0.22, 0.27, 0.35) });
+      });
+
+      page.drawRectangle({ x: 44, y: 260, width: 507, height: 90, color: rgb(0.95, 0.96, 0.99), borderColor: rgb(0.82, 0.85, 0.92), borderWidth: 1 });
+      page.drawText('CONFIDENTIAL DEMO BOX — Try Redact, Signature or Watermark here!', { x: 64, y: 300, size: 12, font, color: rgb(0.31, 0.27, 0.9) });
+
+      page.drawText('QuickDoc Lab Demo Build • Created by Vicky', { x: 44, y: 40, size: 10, font: bodyFont, color: rgb(0.5, 0.55, 0.65) });
+    }
+    const bytes = await doc.save();
+    return new File([bytes], `${title.toLowerCase().replace(/\s+/g, '-')}-sample.pdf`, { type: 'application/pdf' });
+  },
+
+  // Sample Image Generator (with crisp text for OCR, resize, compress & passport testing)
+  async makeSampleImage(mode = 'ocr') {
+    const c = document.createElement('canvas');
+    c.width = mode === 'passport' ? 600 : 900;
+    c.height = mode === 'passport' ? 750 : 520;
+    const ctx = c.getContext('2d');
+
+    if (mode === 'passport') {
+      ctx.fillStyle = '#dbeafe';
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.fillStyle = '#1e3a8a';
+      ctx.beginPath();
+      ctx.ellipse(300, 690, 210, 180, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#fde68a';
+      ctx.fillRect(265, 420, 70, 90);
+      ctx.fillStyle = '#fcd34d';
+      ctx.beginPath();
+      ctx.ellipse(300, 300, 120, 150, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#1f2937';
+      ctx.beginPath();
+      ctx.ellipse(300, 200, 125, 75, 0, Math.PI, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#111827';
+      ctx.beginPath(); ctx.arc(255, 290, 12, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(345, 290, 12, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#92400e'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.arc(300, 355, 36, 0.2, Math.PI - 0.2); ctx.stroke();
+      ctx.fillStyle = 'rgba(30,58,138,0.85)';
+      ctx.fillRect(0, 700, 600, 50);
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 22px Inter, Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('SAMPLE PHOTO — DEMO', 300, 732);
+    } else {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.fillStyle = '#4f46e5';
+      ctx.fillRect(0, 0, c.width, 90);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 34px Arial, sans-serif';
+      ctx.fillText('QUICKDOC LAB INVOICE #1024', 44, 58);
+
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 28px Arial, sans-serif';
+      ctx.fillText('Total Payable: Rs. 4,500.00', 44, 175);
+      ctx.font = '24px Arial, sans-serif';
+      ctx.fillStyle = '#334155';
+      ctx.fillText('Client: Demo Company Pvt. Ltd.', 44, 240);
+      ctx.fillText('Date: 25 December 2026', 44, 290);
+      ctx.fillText('Status: Approved for Testing', 44, 340);
+      ctx.fillText('Created by Vicky', 44, 430);
+    }
+
+    const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+    return new File([blob], `sample-${mode}.png`, { type: 'image/png' });
+  },
+
+  // Sample Excel Generator
+  async makeSampleExcel() {
+    const rows = [
+      ['ID', 'Name', 'Department', 'City', 'Amount'],
+      [101, '  Amit Sharma ', 'Sales', 'Delhi', 12500],
+      [102, 'Priya Verma', 'Marketing', 'Mumbai', 18200],
+      ['', '', '', '', ''],
+      [103, 'Rahul Singh', 'Engineering', 'Bengaluru', 24000],
+      [102, 'Priya Verma', 'Marketing', 'Mumbai', 18200],
+      [104, 'Sneha Patel', 'Design', 'Ahmedabad', 15800]
+    ];
+    const ws = XLSX.utils.aoa_to_sheet(rows);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Employees');
+    const out = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+    return new File([out], 'quickdoc-sample.xlsx', {
+      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+    });
+  },
+
+  // Render PDF page to canvas using pdf.js
+  async renderPdfPageToCanvas(arrayBuffer, pageNumber, scale = 1.2) {
+    const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer.slice(0) }).promise;
+    const page = await pdf.getPage(pageNumber);
+    const viewport = page.getViewport({ scale });
+    const canvas = document.createElement('canvas');
+    canvas.width = viewport.width;
+    canvas.height = viewport.height;
+    const ctx = canvas.getContext('2d');
+    await page.render({ canvasContext: ctx, viewport }).promise;
+    return { canvas, numPages: pdf.numPages };
+  },
+
+  // Render a simple HTML/text document into a multi-page PDF via pdf-lib
+  async textLinesToPdfBlob(text, title = 'Document') {
+    const { PDFDocument, StandardFonts, rgb } = PDFLib;
+    const doc = await PDFDocument.create();
+    const font = await doc.embedFont(StandardFonts.Helvetica);
+    const bold = await doc.embedFont(StandardFonts.HelveticaBold);
+
+    const pageW = 595, pageH = 842, margin = 48, lineH = 16;
+    const maxChars = 84;
+    const wrapped = [];
+
+    String(text || '').replace(/\r\n/g, '\n').split('\n').forEach(raw => {
+      const safe = raw.replace(/[^\x20-\x7E]/g, ' ');
+      if (safe.length <= maxChars) {
+        wrapped.push(safe);
+      } else {
+        let cur = safe;
+        while (cur.length > maxChars) {
+          let cut = cur.lastIndexOf(' ', maxChars);
+          if (cut < 20) cut = maxChars;
+          wrapped.push(cur.slice(0, cut));
+          cur = cur.slice(cut).trimStart();
+        }
+        if (cur) wrapped.push(cur);
+      }
+    });
+
+    let page = doc.addPage([pageW, pageH]);
+    let y = pageH - margin;
+    page.drawText(title.replace(/[^\x20-\x7E]/g, ' '), { x: margin, y, size: 16, font: bold, color: rgb(0.15, 0.2, 0.45) });
+    y -= 28;
+
+    for (const line of wrapped) {
+      if (y < margin + 12) {
+        page = doc.addPage([pageW, pageH]);
+        y = pageH - margin;
+      }
+      page.drawText(line, { x: margin, y, size: 10.5, font, color: rgb(0.12, 0.14, 0.18) });
+      y -= lineH;
+    }
+    const bytes = await doc.save();
+    return new Blob([bytes], { type: 'application/pdf' });
+  }
+};
+
+
+// ===== js/pdf-tools.js =====
+// PDF Tools Module — QuickDoc Lab
+// Created by Vicky
+
+window.PDF_HANDLERS = {
+  // ---------------- MERGE PDF ----------------
+  'pdf-merge': (body, tool) => {
+    let files = [];
+    const listEl = document.createElement('div');
+    listEl.className = 'file-list';
+    const actEl = document.createElement('div');
+    actEl.className = 'action-bar';
+    const prog = QD.createProgress(body);
+    const resEl = document.createElement('div');
+
+    const render = () => {
+      QD.renderFileList(listEl, files, idx => {
+        files.splice(idx, 1);
+        render();
+      });
+      actEl.innerHTML = '';
+      if (files.length >= 2) {
+        const btn = document.createElement('button');
+        btn.className = 'btn btn-primary';
+        btn.innerHTML = `<i data-lucide="files" style="width:16px;height:16px;"></i> Merge ${files.length} PDFs`;
+        btn.onclick = async () => {
+          btn.disabled = true;
+          try {
+            prog.show(20, 'Loading PDF files...');
+            const out = await PDFLib.PDFDocument.create();
+            for (let i = 0; i < files.length; i++) {
+              prog.show(20 + (i / files.length) * 65, `Merging ${files[i].name}...`);
+              const src = await PDFLib.PDFDocument.load(await files[i].arrayBuffer(), { ignoreEncryption: true });
+              const pages = await out.copyPages(src, src.getPageIndices());
+              pages.forEach(p => out.addPage(p));
+            }
+            const bytes = await out.save();
+            const blob = new Blob([bytes], { type: 'application/pdf' });
+            const origSize = files.reduce((s, f) => s + f.size, 0);
+            prog.hide();
+            QD.showResult(resEl, {
+              title: `Merged ${files.length} PDFs (${out.getPageCount()} pages total)!`,
+              blob,
+              filename: 'merged-document.pdf',
+              originalSize: origSize
+            });
+            QD.addHistory(tool.name, `Merged ${files.length} files`, QD.formatBytes(blob.size));
+          } catch (e) {
+            prog.hide();
+            QD.toast('Error: ' + e.message);
+          } finally {
+            btn.disabled = false;
+          }
+        };
+        actEl.appendChild(btn);
+        QD.refreshIcons();
+      }
+    };
+
+    const dz = QD.buildDropzone({
+      accept: '.pdf',
+      multiple: true,
+      label: 'Drop 2 or more PDF files to merge',
+      onFiles: added => {
+        files.push(...added.filter(f => f.name.toLowerCase().endsWith('.pdf')));
+        render();
+      },
+      onSample: async () => [
+        await QD.makeSamplePdf('Part 1', 2),
+        await QD.makeSamplePdf('Part 2', 2)
+      ],
+      sampleLabel: 'Load 2 Sample PDFs'
+    });
+    body.prepend(resEl);
+    body.prepend(actEl);
+    body.prepend(listEl);
+    body.prepend(dz);
+  },
+
+  // ---------------- SPLIT / REMOVE PAGES ----------------
+  'pdf-split': (body, tool) => window.PDF_HANDLERS._splitOrRemove(body, tool, 'split'),
+  'pdf-remove-pages': (body, tool) => window.PDF_HANDLERS._splitOrRemove(body, tool, 'remove'),
+
+  _splitOrRemove: (body, tool, mode) => {
+    let file = null;
+    let totalPages = 0;
+    const opts = document.createElement('div');
+    const prog = QD.createProgress(body);
+    const resEl = document.createElement('div');
+
+    const loadFile = async files => {
+      file = files[0];
+      const doc = await PDFLib.PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+      totalPages = doc.getPageCount();
+      opts.innerHTML = `
+        <div class="options-panel">
+          <div style="margin-bottom:0.65rem;font-size:0.86rem;">
+            <strong>${QD.escapeHtml(file.name)}</strong> — ${totalPages} page${totalPages > 1 ? 's' : ''} (${QD.formatBytes(file.size)})
+          </div>
+          <div class="options-grid">
+            <div class="field">
+              <label>${mode === 'split' ? 'Pages to EXTRACT (e.g., 1-2, 4)' : 'Pages to REMOVE (e.g., 2, 4-5)'}</label>
+              <input type="text" id="pageRangeInp" value="${mode === 'split' ? '1-' + Math.min(2, totalPages) : Math.min(2, totalPages)}" />
+            </div>
+          </div>
+          <div class="action-bar">
+            <button class="btn btn-primary" id="runSplitBtn">
+              <i data-lucide="${mode === 'split' ? 'scissors' : 'file-minus'}" style="width:16px;height:16px;"></i>
+              ${mode === 'split' ? 'Extract Pages' : 'Remove Selected Pages'}
+            </button>
+          </div>
+        </div>
+      `;
+      opts.querySelector('#runSplitBtn').onclick = async () => {
+        try {
+          const val = opts.querySelector('#pageRangeInp').value;
+          const picked = QD.parsePageRange(val, totalPages);
+          const keep = mode === 'split'
+            ? picked
+            : Array.from({ length: totalPages }, (_, i) => i).filter(i => !picked.includes(i));
+          if (!keep.length) return QD.toast('No pages left to save. Check your range!');
+
+          prog.show(45, 'Building new PDF...');
+          const src = await PDFLib.PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+          const out = await PDFLib.PDFDocument.create();
+          const copied = await out.copyPages(src, keep);
+          copied.forEach(p => out.addPage(p));
+          const bytes = await out.save();
+          const blob = new Blob([bytes], { type: 'application/pdf' });
+          prog.hide();
+          QD.showResult(resEl, {
+            title: `Saved ${keep.length} page${keep.length > 1 ? 's' : ''} out of ${totalPages}!`,
+            blob,
+            filename: `${mode}-${file.name}`,
+            originalSize: file.size
+          });
+          QD.addHistory(tool.name, `${file.name} (${keep.length}/${totalPages} pages)`, QD.formatBytes(blob.size));
+        } catch (e) {
+          prog.hide();
+          QD.toast('Error: ' + e.message);
+        }
+      };
+      QD.refreshIcons();
+    };
+
+    const dz = QD.buildDropzone({
+      accept: '.pdf',
+      onFiles: loadFile,
+      onSample: async () => [await QD.makeSamplePdf('Split Demo', 4)]
+    });
+    body.prepend(resEl);
+    body.prepend(opts);
+    body.prepend(dz);
+  },
+
+  // ---------------- ORGANIZE & REORDER (DRAG & DROP THUMBNAILS) ----------------
+  'pdf-organize': (body, tool) => {
+    let file = null;
+    let items = []; // { origIndex, rot, removed, thumbUrl }
+    let dragIdx = null;
+    const area = document.createElement('div');
+    const prog = QD.createProgress(body);
+    const resEl = document.createElement('div');
+
+    const renderGrid = () => {
+      const grid = area.querySelector('.thumb-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      items.forEach((it, idx) => {
+        const card = document.createElement('div');
+        card.className = `thumb-card${it.removed ? ' removed' : ''}`;
+        card.draggable = true;
+        card.innerHTML = `
+          <img src="${it.thumbUrl}" style="transform:rotate(${it.rot}deg);" alt="Page ${it.origIndex + 1}" />
+          <div class="thumb-label">Page ${it.origIndex + 1}</div>
+          <div class="thumb-controls">
+            <button class="thumb-btn" data-rot title="Rotate 90°">↻</button>
+            <button class="thumb-btn" data-left title="Move Left">←</button>
+            <button class="thumb-btn" data-right title="Move Right">→</button>
+            <button class="thumb-btn" data-del title="${it.removed ? 'Restore' : 'Delete'}">${it.removed ? '↺' : '✕'}</button>
+          </div>
+        `;
+        card.addEventListener('dragstart', () => { dragIdx = idx; card.classList.add('dragging'); });
+        card.addEventListener('dragend', () => { card.classList.remove('dragging'); });
+        card.addEventListener('dragover', e => e.preventDefault());
+        card.addEventListener('drop', () => {
+          if (dragIdx === null || dragIdx === idx) return;
+          const [moved] = items.splice(dragIdx, 1);
+          items.splice(idx, 0, moved);
+          dragIdx = null;
+          renderGrid();
+        });
+        card.querySelector('[data-rot]').onclick = () => { it.rot = (it.rot + 90) % 360; renderGrid(); };
+        card.querySelector('[data-left]').onclick = () => {
+          if (idx > 0) { [items[idx - 1], items[idx]] = [items[idx], items[idx - 1]]; renderGrid(); }
+        };
+        card.querySelector('[data-right]').onclick = () => {
+          if (idx < items.length - 1) { [items[idx + 1], items[idx]] = [items[idx], items[idx + 1]]; renderGrid(); }
+        };
+        card.querySelector('[data-del]').onclick = () => { it.removed = !it.removed; renderGrid(); };
+        grid.appendChild(card);
+      });
+    };
+
+    const loadFile = async files => {
+      file = files[0];
+      items = [];
+      resEl.innerHTML = '';
+      prog.show(15, 'Rendering page thumbnails...');
+      const buf = await file.arrayBuffer();
+      const pdf = await window.pdfjsLib.getDocument({ data: buf.slice(0) }).promise;
+      for (let i = 1; i <= pdf.numPages; i++) {
+        prog.show(15 + (i / pdf.numPages) * 75, `Rendering page ${i} of ${pdf.numPages}...`);
+        const page = await pdf.getPage(i);
+        const vp = page.getViewport({ scale: 0.45 });
+        const c = document.createElement('canvas');
+        c.width = vp.width; c.height = vp.height;
+        await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+        items.push({ origIndex: i - 1, rot: 0, removed: false, thumbUrl: c.toDataURL('image/jpeg', 0.72) });
+      }
+      prog.hide();
+      area.innerHTML = `
+        <div class="options-panel">
+          <div style="font-size:0.84rem;color:var(--text-muted);">Drag cards to reorder, or use buttons to rotate/delete pages.</div>
+          <div class="thumb-grid"></div>
+          <div class="action-bar">
+            <button class="btn btn-primary" id="saveOrgBtn">
+              <i data-lucide="save" style="width:16px;height:16px;"></i> Save Organized PDF
+            </button>
+          </div>
+        </div>
+      `;
+      renderGrid();
+      area.querySelector('#saveOrgBtn').onclick = async () => {
+        const active = items.filter(i => !i.removed);
+        if (!active.length) return QD.toast('Keep at least 1 page!');
+        const src = await PDFLib.PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+        const out = await PDFLib.PDFDocument.create();
+        for (const it of active) {
+          const [p] = await out.copyPages(src, [it.origIndex]);
+          if (it.rot) {
+            const cur = p.getRotation().angle || 0;
+            p.setRotation(PDFLib.degrees(cur + it.rot));
+          }
+          out.addPage(p);
+        }
+        const blob = new Blob([await out.save()], { type: 'application/pdf' });
+        QD.showResult(resEl, {
+          title: `Organized PDF saved (${active.length} pages)!`,
+          blob,
+          filename: `organized-${file.name}`,
+          originalSize: file.size
+        });
+        QD.addHistory(tool.name, `${file.name} (${active.length} pages)`, QD.formatBytes(blob.size));
+      };
+      QD.refreshIcons();
+    };
+
+    const dz = QD.buildDropzone({
+      accept: '.pdf',
+      onFiles: loadFile,
+      onSample: async () => [await QD.makeSamplePdf('Organize Demo', 4)]
+    });
+    body.prepend(resEl);
+    body.prepend(area);
+    body.prepend(dz);
+  },
+
+  // ---------------- ROTATE PDF ----------------
+  'pdf-rotate': (body, tool) => {
+    let file = null;
+    const opts = document.createElement('div');
+    const resEl = document.createElement('div');
+
+    const dz = QD.buildDropzone({
+      accept: '.pdf',
+      onFiles: files => {
+        file = files[0];
+        opts.innerHTML = `
+          <div class="options-panel">
+            <div class="options-grid">
+              <div class="field">
+                <label>Rotation Angle</label>
+                <select id="rotAngle">
+                  <option value="90">90° Clockwise</option>
+                  <option value="180">180° Flip</option>
+                  <option value="270">270° (90° Left)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Apply to Pages (blank = all)</label>
+                <input type="text" id="rotPages" placeholder="e.g., 1, 3-4" />
+              </div>
+            </div>
+            <div class="action-bar">
+              <button class="btn btn-primary" id="runRotBtn">Rotate & Save PDF</button>
+            </div>
+          </div>
+        `;
+        opts.querySelector('#runRotBtn').onclick = async () => {
+          const angle = parseInt(opts.querySelector('#rotAngle').value, 10);
+          const doc = await PDFLib.PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+          const pages = doc.getPages();
+          const idxList = QD.parsePageRange(opts.querySelector('#rotPages').value, pages.length);
+          idxList.forEach(i => {
+            const p = pages[i];
+            p.setRotation(PDFLib.degrees((p.getRotation().angle || 0) + angle));
+          });
+          const blob = new Blob([await doc.save()], { type: 'application/pdf' });
+          QD.showResult(resEl, {
+            title: `Rotated ${idxList.length} page(s) by ${angle}°!`,
+            blob,
+            filename: `rotated-${file.name}`,
+            originalSize: file.size
+          });
+          QD.addHistory(tool.name, `${file.name} (${angle}°)`, QD.formatBytes(blob.size));
+        };
+      },
+      onSample: async () => [await QD.makeSamplePdf('Rotate Demo', 3)]
+    });
+    body.append(dz, opts, resEl);
+  },
+
+  // ---------------- PAGE NUMBERS ----------------
+  'pdf-page-numbers': (body, tool) => {
+    let file = null;
+    const opts = document.createElement('div');
+    const resEl = document.createElement('div');
+
+    const dz = QD.buildDropzone({
+      accept: '.pdf',
+      onFiles: files => {
+        file = files[0];
+        opts.innerHTML = `
+          <div class="options-panel">
+            <div class="options-grid">
+              <div class="field">
+                <label>Position</label>
+                <select id="pnPos">
+                  <option value="bottom-center">Bottom Center</option>
+                  <option value="bottom-right">Bottom Right</option>
+                  <option value="bottom-left">Bottom Left</option>
+                  <option value="top-center">Top Center</option>
+                  <option value="top-right">Top Right</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Format</label>
+                <select id="pnFmt">
+                  <option value="num">1, 2, 3...</option>
+                  <option value="page-x">Page 1, Page 2...</option>
+                  <option value="x-of-y">Page 1 of N</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Font Size (px)</label>
+                <input type="number" id="pnSize" value="11" min="7" max="28" />
+              </div>
+            </div>
+            <div class="action-bar">
+              <button class="btn btn-primary" id="runPnBtn">Add Page Numbers</button>
+            </div>
+          </div>
+        `;
+        opts.querySelector('#runPnBtn').onclick = async () => {
+          const pos = opts.querySelector('#pnPos').value;
+          const fmt = opts.querySelector('#pnFmt').value;
+          const size = parseInt(opts.querySelector('#pnSize').value, 10) || 11;
+          const doc = await PDFLib.PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+          const font = await doc.embedFont(PDFLib.StandardFonts.Helvetica);
+          const pages = doc.getPages();
+          pages.forEach((p, i) => {
+            const { width, height } = p.getSize();
+            const text = fmt === 'num' ? `${i + 1}` : fmt === 'page-x' ? `Page ${i + 1}` : `Page ${i + 1} of ${pages.length}`;
+            const tw = font.widthOfTextAtSize(text, size);
+            let x = (width - tw) / 2, y = 20;
+            if (pos.includes('left')) x = 32;
+            if (pos.includes('right')) x = width - tw - 32;
+            if (pos.includes('top')) y = height - 28;
+            p.drawText(text, { x, y, size, font, color: PDFLib.rgb(0.2, 0.24, 0.32) });
+          });
+          const blob = new Blob([await doc.save()], { type: 'application/pdf' });
+          QD.showResult(resEl, {
+            title: `Page numbers added to ${pages.length} page(s)!`,
+            blob,
+            filename: `numbered-${file.name}`,
+            originalSize: file.size
+          });
+          QD.addHistory(tool.name, `${file.name} (${pages.length} pages)`, QD.formatBytes(blob.size));
+        };
+      },
+      onSample: async () => [await QD.makeSamplePdf('Page Number Demo', 4)]
+    });
+    body.append(dz, opts, resEl);
+  },
+
+  // ---------------- HEADER & FOOTER ----------------
+  'pdf-header-footer': (body, tool) => {
+    let file = null;
+    const opts = document.createElement('div');
+    const resEl = document.createElement('div');
+
+    const dz = QD.buildDropzone({
+      accept: '.pdf',
+      onFiles: files => {
+        file = files[0];
+        opts.innerHTML = `
+          <div class="options-panel">
+            <div class="options-grid">
+              <div class="field">
+                <label>Header Text</label>
+                <input type="text" id="hfTop" value="QuickDoc Lab — Official Document" />
+              </div>
+              <div class="field">
+                <label>Footer Text</label>
+                <input type="text" id="hfBottom" value="Confidential • Prepared by Vicky" />
+              </div>
+              <div class="field">
+                <label>Font Size</label>
+                <input type="number" id="hfSize" value="10" min="7" max="20" />
+              </div>
+            </div>
+            <div class="action-bar">
+              <button class="btn btn-primary" id="runHfBtn">Apply Header & Footer</button>
+            </div>
+          </div>
+        `;
+        opts.querySelector('#runHfBtn').onclick = async () => {
+          const top = opts.querySelector('#hfTop').value.replace(/[^\x20-\x7E]/g, ' ');
+          const bot = opts.querySelector('#hfBottom').value.replace(/[^\x20-\x7E]/g, ' ');
+          const size = parseInt(opts.querySelector('#hfSize').value, 10) || 10;
+          const doc = await PDFLib.PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+          const font = await doc.embedFont(PDFLib.StandardFonts.Helvetica);
+          doc.getPages().forEach(p => {
+            const { width, height } = p.getSize();
+            if (top) p.drawText(top, { x: (width - font.widthOfTextAtSize(top, size)) / 2, y: height - 24, size, font, color: PDFLib.rgb(0.32, 0.36, 0.45) });
+            if (bot) p.drawText(bot, { x: (width - font.widthOfTextAtSize(bot, size)) / 2, y: 18, size, font, color: PDFLib.rgb(0.32, 0.36, 0.45) });
+          });
+          const blob = new Blob([await doc.save()], { type: 'application/pdf' });
+          QD.showResult(resEl, {
+            title: 'Header & Footer applied!',
+            blob,
+            filename: `hf-${file.name}`,
+            originalSize: file.size
+          });
+          QD.addHistory(tool.name, file.name, QD.formatBytes(blob.size));
+        };
+      },
+      onSample: async () => [await QD.makeSamplePdf('Header Footer Demo', 3)]
+    });
+    body.append(dz, opts, resEl);
+  },
+
+  // ---------------- COMPRESS PDF (Quality + Target KB) ----------------
+  'pdf-compress': (body, tool) => {
+    let file = null;
+    const opts = document.createElement('div');
+    const prog = QD.createProgress(body);
+    const resEl = document.createElement('div');
+
+    const dz = QD.buildDropzone({
+      accept: '.pdf',
+      onFiles: files => {
+        file = files[0];
+        opts.innerHTML = `
+          <div class="options-panel">
+            <div style="margin-bottom:0.65rem;font-size:0.86rem;">
+              Selected: <strong>${QD.escapeHtml(file.name)}</strong> (${QD.formatBytes(file.size)})
+            </div>
+            <div class="options-grid">
+              <div class="field">
+                <label>Compression Preset</label>
+                <select id="compLevel">
+                  <option value="0.82|1.5">Low Compression (Best Quality)</option>
+                  <option value="0.6|1.2" selected>Medium Compression (Balanced)</option>
+                  <option value="0.38|0.95">High Compression (Smallest Size)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Or Target Max Size (KB, optional)</label>
+                <input type="number" id="compTargetKb" placeholder="e.g., 200" min="30" />
+              </div>
+            </div>
+            <div class="action-bar">
+              <button class="btn btn-primary" id="runCompBtn">Compress PDF</button>
+            </div>
+          </div>
+        `;
+        opts.querySelector('#runCompBtn').onclick = async () => {
+          try {
+            const [qStr, sStr] = opts.querySelector('#compLevel').value.split('|');
+            let quality = parseFloat(qStr);
+            let scale = parseFloat(sStr);
+            const targetKb = parseInt(opts.querySelector('#compTargetKb').value, 10);
+
+            const buf = await file.arrayBuffer();
+            const pdf = await window.pdfjsLib.getDocument({ data: buf.slice(0) }).promise;
+
+            const buildCompressed = async (q, sc) => {
+              const out = await PDFLib.PDFDocument.create();
+              for (let i = 1; i <= pdf.numPages; i++) {
+                prog.show(10 + (i / pdf.numPages) * 80, `Optimizing page ${i}/${pdf.numPages}...`);
+                const page = await pdf.getPage(i);
+                const origVp = page.getViewport({ scale: 1 });
+                const vp = page.getViewport({ scale: sc });
+                const c = document.createElement('canvas');
+                c.width = vp.width; c.height = vp.height;
+                await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+                const jpgBytes = await new Promise(r => c.toBlob(b => b.arrayBuffer().then(r), 'image/jpeg', q));
+                const img = await out.embedJpg(jpgBytes);
+                const p = out.addPage([origVp.width, origVp.height]);
+                p.drawImage(img, { x: 0, y: 0, width: origVp.width, height: origVp.height });
+              }
+              return new Blob([await out.save({ useObjectStreams: true })], { type: 'application/pdf' });
+            };
+
+            let blob = await buildCompressed(quality, scale);
+            if (targetKb && blob.size > targetKb * 1024) {
+              for (const [q, sc] of [[0.45, 1.0], [0.3, 0.85], [0.22, 0.7]]) {
+                prog.show(85, `Adjusting to reach under ${targetKb} KB...`);
+                blob = await buildCompressed(q, sc);
+                if (blob.size <= targetKb * 1024) break;
+              }
+            }
+            prog.hide();
+            QD.showResult(resEl, {
+              title: targetKb && blob.size <= targetKb * 1024
+                ? `Compressed under ${targetKb} KB target!`
+                : 'PDF Compression Complete!',
+              blob,
+              filename: `compressed-${file.name}`,
+              originalSize: file.size
+            });
+            QD.addHistory(tool.name, file.name, `${QD.formatBytes(file.size)} → ${QD.formatBytes(blob.size)}`);
+          } catch (e) {
+            prog.hide();
+            QD.toast('Error: ' + e.message);
+          }
+        };
+      },
+      onSample: async () => [await QD.makeSamplePdf('Compress Demo', 3)]
+    });
+    body.prepend(resEl);
+    body.prepend(opts);
+    body.prepend(dz);
+  },
+
+  // ---------------- RESIZE PDF PAGES ----------------
+  'pdf-resize': (body, tool) => {
+    let file = null;
+    const opts = document.createElement('div');
+    const resEl = document.createElement('div');
+    const sizes = {
+      A4: [595.28, 841.89],
+      Letter: [612, 792],
+      Legal: [612, 1008],
+      A5: [419.53, 595.28]
+    };
+    const dz = QD.buildDropzone({
+      accept: '.pdf',
+      onFiles: files => {
+        file = files[0];
+        opts.innerHTML = `
+          <div class="options-panel">
+            <div class="options-grid">
+              <div class="field">
+                <label>Target Page Size</label>
+                <select id="szPreset">
+                  <option value="A4">A4 (210 × 297 mm)</option>
+                  <option value="Letter">US Letter (8.5 × 11 in)</option>
+                  <option value="Legal">US Legal (8.5 × 14 in)</option>
+                  <option value="A5">A5 (148 × 210 mm)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Orientation</label>
+                <select id="szOrient">
+                  <option value="portrait">Portrait</option>
+                  <option value="landscape">Landscape</option>
+                </select>
+              </div>
+            </div>
+            <div class="action-bar">
+              <button class="btn btn-primary" id="runSzBtn">Resize PDF Pages</button>
+            </div>
+          </div>
+        `;
+        opts.querySelector('#runSzBtn').onclick = async () => {
+          const preset = opts.querySelector('#szPreset').value;
+          const orient = opts.querySelector('#szOrient').value;
+          let [tw, th] = sizes[preset];
+          if (orient === 'landscape') [tw, th] = [th, tw];
+
+          const src = await PDFLib.PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+          const out = await PDFLib.PDFDocument.create();
+          const embedded = await out.embedPages(src.getPages());
+          embedded.forEach(ep => {
+            const p = out.addPage([tw, th]);
+            const scale = Math.min(tw / ep.width, th / ep.height);
+            const dw = ep.width * scale, dh = ep.height * scale;
+            p.drawPage(ep, { x: (tw - dw) / 2, y: (th - dh) / 2, width: dw, height: dh });
+          });
+          const blob = new Blob([await out.save()], { type: 'application/pdf' });
+          QD.showResult(resEl, {
+            title: `Resized all pages to ${preset} (${orient})!`,
+            blob,
+            filename: `${preset.toLowerCase()}-${file.name}`,
+            originalSize: file.size
+          });
+          QD.addHistory(tool.name, `${file.name} → ${preset}`, QD.formatBytes(blob.size));
+        };
+      },
+      onSample: async () => [await QD.makeSamplePdf('Resize Demo', 2)]
+    });
+    body.append(dz, opts, resEl);
+  },
+
+  // ---------------- ADD WATERMARK (PDF) ----------------
+  'pdf-watermark-add': (body, tool) => {
+    let file = null;
+    const opts = document.createElement('div');
+    const resEl = document.createElement('div');
+    const dz = QD.buildDropzone({
+      accept: '.pdf',
+      onFiles: files => {
+        file = files[0];
+        opts.innerHTML = `
+          <div class="options-panel">
+            <div class="options-grid">
+              <div class="field">
+                <label>Watermark Text</label>
+                <input type="text" id="wmText" value="CONFIDENTIAL" />
+              </div>
+              <div class="field">
+                <label>Opacity (0.1 - 0.9)</label>
+                <input type="range" id="wmOpacity" min="0.1" max="0.9" step="0.05" value="0.25" />
+              </div>
+              <div class="field">
+                <label>Angle (degrees)</label>
+                <input type="number" id="wmAngle" value="45" min="-90" max="90" />
+              </div>
+              <div class="field">
+                <label>Font Size</label>
+                <input type="number" id="wmSize" value="52" min="16" max="120" />
+              </div>
+            </div>
+            <div class="action-bar">
+              <button class="btn btn-primary" id="runWmBtn">Stamp Watermark</button>
+            </div>
+          </div>
+        `;
+        opts.querySelector('#runWmBtn').onclick = async () => {
+          const text = opts.querySelector('#wmText').value || 'DEMO';
+          const opacity = parseFloat(opts.querySelector('#wmOpacity').value);
+          const angle = parseFloat(opts.querySelector('#wmAngle').value) || 45;
+          const size = parseFloat(opts.querySelector('#wmSize').value) || 52;
+          const doc = await PDFLib.PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+          const font = await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+          doc.getPages().forEach(p => {
+            const { width, height } = p.getSize();
+            p.drawText(text, {
+              x: width / 2 - font.widthOfTextAtSize(text, size) / 2.8,
+              y: height / 2 - size / 2,
+              size, font,
+              color: PDFLib.rgb(0.45, 0.45, 0.55),
+              opacity,
+              rotate: PDFLib.degrees(angle)
+            });
+          });
+          const blob = new Blob([await doc.save()], { type: 'application/pdf' });
+          QD.showResult(resEl, {
+            title: 'Watermark stamped on all pages!',
+            blob,
+            filename: `watermarked-${file.name}`,
+            originalSize: file.size
+          });
+          QD.addHistory(tool.name, file.name, QD.formatBytes(blob.size));
+        };
+      },
+      onSample: async () => [await QD.makeSamplePdf('Watermark Demo', 3)]
+    });
+    body.append(dz, opts, resEl);
+  },
+
+  // ---------------- REMOVE WATERMARK (DEMO PREVIEW) ----------------
+  'pdf-watermark-remove': (body, tool) => {
+    body.innerHTML = `
+      <div class="notice-inline">
+        <i data-lucide="info" style="width:16px;height:16px;flex-shrink:0;margin-top:2px;"></i>
+        <div><strong>Demo Preview:</strong> Deep vector/layer watermark removal requires a server-side PDF engine in the final production build. You can still use <strong>Edit / Annotate PDF</strong> or <strong>Redact Sensitive Info</strong> right now to mask watermark areas locally.</div>
+      </div>
+    `;
+    window.PDF_HANDLERS._canvasOverlayTool(body, tool, 'whiteout');
+  },
+
+  // ---------------- EDIT / REDACT / SIGN CANVAS OVERLAY ----------------
+  'pdf-edit': (body, tool) => window.PDF_HANDLERS._canvasOverlayTool(body, tool, 'draw'),
+  'pdf-redact': (body, tool) => window.PDF_HANDLERS._canvasOverlayTool(body, tool, 'redact'),
+  'pdf-sign': (body, tool) => window.PDF_HANDLERS._canvasOverlayTool(body, tool, 'sign'),
+
+  _canvasOverlayTool: (body, tool, defaultMode) => {
+    let file = null;
+    let pageNum = 1;
+    let numPages = 1;
+    let mode = defaultMode; // draw, redact, whiteout, text, sign
+    let pdfBuf = null;
+    const stageWrap = document.createElement('div');
+    const resEl = document.createElement('div');
+
+    let overlayCanvas, baseCanvas, ctx;
+    let drawing = false, startX = 0, startY = 0;
+
+    const loadPage = async num => {
+      pageNum = num;
+      const rendered = await QD.renderPdfPageToCanvas(pdfBuf, num, 1.05);
+      numPages = rendered.numPages;
+      baseCanvas = rendered.canvas;
+
+      stageWrap.innerHTML = `
+        <div class="options-panel">
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">
+            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+              <button class="btn btn-sm ${mode === 'draw' ? 'btn-primary' : 'btn-secondary'}" data-m="draw">Pen</button>
+              <button class="btn btn-sm ${mode === 'sign' ? 'btn-primary' : 'btn-secondary'}" data-m="sign">Signature</button>
+              <button class="btn btn-sm ${mode === 'redact' ? 'btn-primary' : 'btn-secondary'}" data-m="redact">Blackout Box</button>
+              <button class="btn btn-sm ${mode === 'whiteout' ? 'btn-primary' : 'btn-secondary'}" data-m="whiteout">Whiteout Box</button>
+              <button class="btn btn-sm ${mode === 'text' ? 'btn-primary' : 'btn-secondary'}" data-m="text">Add Text</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.4rem;font-size:0.8rem;">
+              <button class="btn btn-sm btn-secondary" id="prevPg" ${pageNum <= 1 ? 'disabled' : ''}>←</button>
+              <span>Page ${pageNum} / ${numPages}</span>
+              <button class="btn btn-sm btn-secondary" id="nextPg" ${pageNum >= numPages ? 'disabled' : ''}>→</button>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;margin-bottom:0.65rem;font-size:0.8rem;">
+            <label>Text stamp: <input type="text" id="stampTxt" value="Approved ✓" style="padding:0.28rem 0.5rem;border-radius:6px;border:1px solid var(--border-strong);background:var(--bg-elevated);" /></label>
+            <label>Ink color: <input type="color" id="inkCol" value="#1d4ed8" style="width:42px;height:26px;vertical-align:middle;" /></label>
+            <button class="btn btn-sm btn-danger" id="clearOverlay">Clear Page Marks</button>
+          </div>
+          <div class="draw-stage" style="position:relative;display:inline-block;width:100%;">
+            <canvas id="ovCanvas" width="${baseCanvas.width}" height="${baseCanvas.height}"></canvas>
+          </div>
+          <div class="action-bar">
+            <button class="btn btn-primary" id="saveEditedPdf">Save Updated PDF</button>
+          </div>
+        </div>
+      `;
+      overlayCanvas = stageWrap.querySelector('#ovCanvas');
+      ctx = overlayCanvas.getContext('2d');
+      ctx.drawImage(baseCanvas, 0, 0);
+
+      stageWrap.querySelectorAll('[data-m]').forEach(b => {
+        b.onclick = () => {
+          mode = b.dataset.m;
+          stageWrap.querySelectorAll('[data-m]').forEach(x => {
+            x.className = `btn btn-sm ${x.dataset.m === mode ? 'btn-primary' : 'btn-secondary'}`;
+          });
+        };
+      });
+      stageWrap.querySelector('#clearOverlay').onclick = () => {
+        ctx.clearRect(0, 0, overlayCanvas.width, overlayCanvas.height);
+        ctx.drawImage(baseCanvas, 0, 0);
+      };
+      stageWrap.querySelector('#prevPg').onclick = () => loadPage(pageNum - 1);
+      stageWrap.querySelector('#nextPg').onclick = () => loadPage(pageNum + 1);
+
+      const getPos = e => {
+        const rect = overlayCanvas.getBoundingClientRect();
+        const pt = e.touches ? e.touches[0] : e;
+        return {
+          x: (pt.clientX - rect.left) * (overlayCanvas.width / rect.width),
+          y: (pt.clientY - rect.top) * (overlayCanvas.height / rect.height)
+        };
+      };
+
+      const start = e => {
+        const p = getPos(e);
+        startX = p.x; startY = p.y;
+        const col = stageWrap.querySelector('#inkCol').value;
+        if (mode === 'text') {
+          const txt = stageWrap.querySelector('#stampTxt').value || 'Note';
+          ctx.fillStyle = col;
+          ctx.font = 'bold 20px Arial, sans-serif';
+          ctx.fillText(txt, p.x, p.y);
+          return;
+        }
+        drawing = true;
+        if (mode === 'draw' || mode === 'sign') {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.strokeStyle = mode === 'sign' ? '#0f172a' : col;
+          ctx.lineWidth = mode === 'sign' ? 2.8 : 3;
+          ctx.lineCap = 'round';
+        }
+      };
+
+      const move = e => {
+        if (!drawing) return;
+        const p = getPos(e);
+        if (mode === 'draw' || mode === 'sign') {
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+        }
+      };
+
+      const end = e => {
+        if (!drawing) return;
+        drawing = false;
+        if (mode === 'redact' || mode === 'whiteout') {
+          const p = getPos(e.changedTouches ? { clientX: e.changedTouches[0].clientX, clientY: e.changedTouches[0].clientY } : e);
+          ctx.fillStyle = mode === 'redact' ? '#000000' : '#ffffff';
+          ctx.fillRect(
+            Math.min(startX, p.x),
+            Math.min(startY, p.y),
+            Math.abs(p.x - startX),
+            Math.abs(p.y - startY)
+          );
+        }
+      };
+
+      overlayCanvas.addEventListener('mousedown', start);
+      overlayCanvas.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', end);
+
+      stageWrap.querySelector('#saveEditedPdf').onclick = async () => {
+        const doc = await PDFLib.PDFDocument.load(pdfBuf.slice(0), { ignoreEncryption: true });
+        const page = doc.getPage(pageNum - 1);
+        const { width, height } = page.getSize();
+        const imgBytes = await new Promise(r => overlayCanvas.toBlob(b => b.arrayBuffer().then(r), 'image/png'));
+        const img = await doc.embedPng(imgBytes);
+        page.drawImage(img, { x: 0, y: 0, width, height });
+        const blob = new Blob([await doc.save()], { type: 'application/pdf' });
+        QD.showResult(resEl, {
+          title: `Saved changes on Page ${pageNum}!`,
+          blob,
+          filename: `edited-${file.name}`,
+          originalSize: file.size
+        });
+        QD.addHistory(tool.name, `${file.name} (Page ${pageNum})`, QD.formatBytes(blob.size));
+      };
+    };
+
+    const dz = QD.buildDropzone({
+      accept: '.pdf',
+      onFiles: async files => {
+        file = files[0];
+        pdfBuf = await file.arrayBuffer();
+        await loadPage(1);
+      },
+      onSample: async () => [await QD.makeSamplePdf('Edit & Sign Demo', 2)]
+    });
+    body.append(dz, stageWrap, resEl);
+  },
+
+  // ---------------- FLATTEN PDF ----------------
+  'pdf-flatten': (body, tool) => {
+    const resEl = document.createElement('div');
+    const dz = QD.buildDropzone({
+      accept: '.pdf',
+      onFiles: async files => {
+        const file = files[0];
+        const doc = await PDFLib.PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+        try { doc.getForm().flatten(); } catch (_) {}
+        const blob = new Blob([await doc.save()], { type: 'application/pdf' });
+        QD.showResult(resEl, {
+          title: 'PDF flattened successfully (form fields locked)!',
+          blob,
+          filename: `flattened-${file.name}`,
+          originalSize: file.size
+        });
+        QD.addHistory(tool.name, file.name, QD.formatBytes(blob.size));
+      },
+      onSample: async () => [await QD.makeSamplePdf('Flatten Demo', 2)]
+    });
+    body.append(dz, resEl);
+  },
+
+  // ---------------- LOCK / UNLOCK (PREVIEW) ----------------
+  'pdf-lock': (body, tool) => window.PDF_HANDLERS._securityPreview(body, tool, 'lock'),
+  'pdf-unlock': (body, tool) => window.PDF_HANDLERS._securityPreview(body, tool, 'unlock'),
+
+  _securityPreview: (body, tool, mode) => {
+    body.innerHTML = `
+      <div class="notice-inline">
+        <i data-lucide="shield" style="width:16px;height:16px;flex-shrink:0;margin-top:2px;"></i>
+        <div><strong>Server Engine Preview:</strong> True AES-256 PDF ${mode === 'lock' ? 'encryption' : 'decryption'} runs on the backend server in the final release. Below is the interactive UI workflow preview for the client demo.</div>
+      </div>
+    `;
+    let file = null;
+    const opts = document.createElement('div');
+    const resEl = document.createElement('div');
+    const dz = QD.buildDropzone({
+      accept: '.pdf',
+      onFiles: files => {
+        file = files[0];
+        opts.innerHTML = `
+          <div class="options-panel">
+            <div class="options-grid">
+              <div class="field">
+                <label>${mode === 'lock' ? 'Set PDF Password' : 'Enter Current Password'}</label>
+                <input type="password" id="secPwd" placeholder="Enter password..." />
+              </div>
+            </div>
+            <div class="action-bar">
+              <button class="btn btn-primary" id="secRunBtn">${mode === 'lock' ? 'Lock PDF (Demo)' : 'Unlock PDF (Demo)'}</button>
+            </div>
+          </div>
+        `;
+        opts.querySelector('#secRunBtn').onclick = () => {
+          const pwd = opts.querySelector('#secPwd').value;
+          if (!pwd) return QD.toast('Please enter a password first.');
+          QD.showResult(resEl, {
+            title: `Demo Preview Ready: "${file.name}" queued for AES-256 ${mode}.`,
+            warn: true,
+            extraHtml: `<div style="font-size:0.82rem;color:var(--text-muted);">In the final deployed app with a backend server (e.g., Node/Python qpdf), the password-processed PDF downloads instantly here.</div>`
+          });
+          QD.addHistory(tool.name, `${file.name} (Preview)`);
+        };
+      },
+      onSample: async () => [await QD.makeSamplePdf('Security Demo', 2)]
+    });
+    body.append(dz, opts, resEl);
+    QD.refreshIcons();
+  },
+
+  // ---------------- METADATA EDITOR ----------------
+  'pdf-metadata': (body, tool) => {
+    let file = null;
+    const opts = document.createElement('div');
+    const resEl = document.createElement('div');
+    const dz = QD.buildDropzone({
+      accept: '.pdf',
+      onFiles: async files => {
+        file = files[0];
+        const doc = await PDFLib.PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+        opts.innerHTML = `
+          <div class="options-panel">
+            <div class="options-grid">
+              <div class="field"><label>Title</label><input type="text" id="mdTitle" value="${QD.escapeHtml(doc.getTitle() || '')}" /></div>
+              <div class="field"><label>Author</label><input type="text" id="mdAuthor" value="${QD.escapeHtml(doc.getAuthor() || 'Vicky')}" /></div>
+              <div class="field"><label>Subject</label><input type="text" id="mdSubject" value="${QD.escapeHtml(doc.getSubject() || '')}" /></div>
+              <div class="field"><label>Creator</label><input type="text" id="mdCreator" value="${QD.escapeHtml(doc.getCreator() || 'QuickDoc Lab')}" /></div>
+            </div>
+            <div class="action-bar">
+              <button class="btn btn-primary" id="saveMdBtn">Update Metadata & Download</button>
+            </div>
+          </div>
+        `;
+        opts.querySelector('#saveMdBtn').onclick = async () => {
+          doc.setTitle(opts.querySelector('#mdTitle').value);
+          doc.setAuthor(opts.querySelector('#mdAuthor').value);
+          doc.setSubject(opts.querySelector('#mdSubject').value);
+          doc.setCreator(opts.querySelector('#mdCreator').value);
+          const blob = new Blob([await doc.save()], { type: 'application/pdf' });
+          QD.showResult(resEl, {
+            title: 'PDF metadata updated!',
+            blob,
+            filename: `meta-${file.name}`,
+            originalSize: file.size
+          });
+          QD.addHistory(tool.name, file.name, QD.formatBytes(blob.size));
+        };
+      },
+      onSample: async () => [await QD.makeSamplePdf('Metadata Demo', 2)]
+    });
+    body.append(dz, opts, resEl);
+  },
+
+  // ---------------- PDF TO IMAGES (ZIP) ----------------
+  'pdf-to-image': (body, tool) => {
+    let file = null;
+    const opts = document.createElement('div');
+    const prog = QD.createProgress(body);
+    const resEl = document.createElement('div');
+    const dz = QD.buildDropzone({
+      accept: '.pdf',
+      onFiles: files => {
+        file = files[0];
+        opts.innerHTML = `
+          <div class="options-panel">
+            <div class="options-grid">
+              <div class="field">
+                <label>Output Format</label>
+                <select id="p2iFmt">
+                  <option value="image/jpeg">JPG (Smaller Size)</option>
+                  <option value="image/png">PNG (Sharp Quality)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Resolution Scale</label>
+                <select id="p2iScale">
+                  <option value="1.2">Standard (1.2x)</option>
+                  <option value="2.0" selected>High HD (2.0x)</option>
+                </select>
+              </div>
+            </div>
+            <div class="action-bar">
+              <button class="btn btn-primary" id="runP2iBtn">Export Pages as ZIP</button>
+            </div>
+          </div>
+        `;
+        opts.querySelector('#runP2iBtn').onclick = async () => {
+          const mime = opts.querySelector('#p2iFmt').value;
+          const ext = mime === 'image/png' ? 'png' : 'jpg';
+          const scale = parseFloat(opts.querySelector('#p2iScale').value);
+          const buf = await file.arrayBuffer();
+          const pdf = await window.pdfjsLib.getDocument({ data: buf.slice(0) }).promise;
+          const zip = new JSZip();
+          let firstUrl = '';
+          for (let i = 1; i <= pdf.numPages; i++) {
+            prog.show((i / pdf.numPages) * 90, `Rendering page ${i} of ${pdf.numPages}...`);
+            const page = await pdf.getPage(i);
+            const vp = page.getViewport({ scale });
+            const c = document.createElement('canvas');
+            c.width = vp.width; c.height = vp.height;
+            await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+            const blob = await new Promise(r => c.toBlob(r, mime, 0.9));
+            if (i === 1) firstUrl = URL.createObjectURL(blob);
+            zip.file(`page-${String(i).padStart(2, '0')}.${ext}`, blob);
+          }
+          const zipBlob = await zip.generateAsync({ type: 'blob' });
+          prog.hide();
+          QD.showResult(resEl, {
+            title: `Exported ${pdf.numPages} page(s) as ${ext.toUpperCase()}!`,
+            blob: zipBlob,
+            filename: `${file.name.replace(/\.pdf$/i, '')}-images.zip`,
+            extraHtml: firstUrl ? `<div class="preview-area"><img src="${firstUrl}" alt="First page preview" style="max-height:260px;" /></div>` : ''
+          });
+          QD.addHistory(tool.name, `${file.name} (${pdf.numPages} imgs)`, QD.formatBytes(zipBlob.size));
+        };
+      },
+      onSample: async () => [await QD.makeSamplePdf('PDF to Image Demo', 3)]
+    });
+    body.prepend(resEl);
+    body.prepend(opts);
+    body.prepend(dz);
+  },
+
+  // ---------------- PDF OCR / TEXT EXTRACT ----------------
+  'pdf-ocr': (body, tool) => {
+    const prog = QD.createProgress(body);
+    const resEl = document.createElement('div');
+    const dz = QD.buildDropzone({
+      accept: '.pdf',
+      onFiles: async files => {
+        const file = files[0];
+        prog.show(20, 'Reading PDF text layer...');
+        const buf = await file.arrayBuffer();
+        const pdf = await window.pdfjsLib.getDocument({ data: buf.slice(0) }).promise;
+        let fullText = '';
+        for (let i = 1; i <= pdf.numPages; i++) {
+          prog.show(20 + (i / pdf.numPages) * 40, `Extracting page ${i}/${pdf.numPages}...`);
+          const page = await pdf.getPage(i);
+          const content = await page.getTextContent();
+          const line = content.items.map(it => it.str).join(' ').trim();
+          if (line) fullText += `--- Page ${i} ---\n${line}\n\n`;
+        }
+        if (fullText.trim().length < 25 && window.Tesseract) {
+          prog.show(65, 'Scanned PDF detected — running OCR on Page 1...');
+          const { canvas } = await QD.renderPdfPageToCanvas(buf, 1, 1.8);
+          const res = await window.Tesseract.recognize(canvas, 'eng');
+          fullText = `--- Page 1 (OCR) ---\n${res.data.text}`;
+        }
+        prog.hide();
+        QD.showResult(resEl, {
+          title: `Extracted text from ${pdf.numPages} page(s)!`,
+          blob: new Blob([fullText], { type: 'text/plain;charset=utf-8' }),
+          filename: `${file.name.replace(/\.pdf$/i, '')}-ocr.txt`,
+          extraHtml: `
+            <div class="preview-area"><pre>${QD.escapeHtml(fullText || '(No readable text found)')}</pre></div>
+            <div class="action-bar"><button class="btn btn-secondary btn-sm" id="copyOcrPdf">Copy Text</button></div>
+          `
+        });
+        const copyBtn = resEl.querySelector('#copyOcrPdf');
+        if (copyBtn) copyBtn.onclick = () => { navigator.clipboard.writeText(fullText); QD.toast('Copied to clipboard!'); };
+        QD.addHistory(tool.name, file.name, `${fullText.length} chars`);
+      },
+      onSample: async () => [await QD.makeSamplePdf('OCR Demo', 2)]
+    });
+    body.prepend(resEl);
+    body.prepend(dz);
+  },
+
+  // ---------------- TEXT / MARKDOWN TO PDF ----------------
+  'text-to-pdf': (body, tool) => {
+    const resEl = document.createElement('div');
+    const panel = document.createElement('div');
+    panel.className = 'options-panel';
+    panel.innerHTML = `
+      <div class="field" style="margin-bottom:0.75rem;">
+        <label>Document Title</label>
+        <input type="text" id="t2pTitle" value="QuickDoc Lab — Notes" />
+      </div>
+      <div class="field">
+        <label>Write or paste text / Markdown below (or drop a .txt/.md file)</label>
+        <textarea id="t2pBody" rows="8" placeholder="Type your content here...">Project Proposal Summary
+------------------------
+Prepared by: Vicky
+Tool: QuickDoc Lab (Demo Version)
+
+Highlights:
+- All-in-one PDF, Word, Excel, PowerPoint, and Image suite
+- Runs cleanly in the browser without external servers
+- Easy to customize for final client branding</textarea>
+      </div>
+      <div class="action-bar">
+        <button class="btn btn-primary" id="runT2pBtn">Generate PDF</button>
+      </div>
+    `;
+    const dz = QD.buildDropzone({
+      accept: '.txt,.md,.html',
+      label: 'Optional: Load a .txt / .md file into editor',
+      onFiles: async files => {
+        panel.querySelector('#t2pTitle').value = files[0].name.replace(/\.[^.]+$/, '');
+        panel.querySelector('#t2pBody').value = await files[0].text();
+      }
+    });
+    panel.querySelector('#runT2pBtn').onclick = async () => {
+      const title = panel.querySelector('#t2pTitle').value || 'Document';
+      const text = panel.querySelector('#t2pBody').value;
+      const blob = await QD.textLinesToPdfBlob(text, title);
+      QD.showResult(resEl, {
+        title: 'PDF generated successfully!',
+        blob,
+        filename: `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.pdf`
+      });
+      QD.addHistory(tool.name, title, QD.formatBytes(blob.size));
+    };
+    body.append(dz, panel, resEl);
+  }
+};
+
+
+// ===== js/image-tools.js =====
+// Image & OCR Tools Module — QuickDoc Lab
+// Created by Vicky
+
+window.IMAGE_HANDLERS = {
+  _loadImg(file) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = reject;
+      img.src = url;
+    });
+  },
+
+  // ---------------- IMAGE TO TEXT (OCR) ----------------
+  'image-ocr': (body, tool) => {
+    const prog = QD.createProgress(body);
+    const resEl = document.createElement('div');
+    const dz = QD.buildDropzone({
+      accept: 'image/*',
+      onFiles: async files => {
+        const file = files[0];
+        if (!window.Tesseract) return QD.toast('OCR engine still loading, please retry.');
+        prog.show(15, 'Initializing OCR engine...');
+        try {
+          const result = await window.Tesseract.recognize(file, 'eng', {
+            logger: m => {
+              if (m.status === 'recognizing text') {
+                prog.show(20 + m.progress * 75, `Reading text... ${Math.round(m.progress * 100)}%`);
+              }
+            }
+          });
+          const text = result.data.text || '';
+          prog.hide();
+          QD.showResult(resEl, {
+            title: 'Text extracted from image!',
+            blob: new Blob([text], { type: 'text/plain;charset=utf-8' }),
+            filename: `${file.name.replace(/\.[^.]+$/, '')}-ocr.txt`,
+            extraHtml: `
+              <div class="preview-area"><pre>${QD.escapeHtml(text || '(No text detected)')}</pre></div>
+              <div class="action-bar">
+                <button class="btn btn-secondary btn-sm" id="copyImgOcr">Copy Extracted Text</button>
+              </div>
+            `
+          });
+          resEl.querySelector('#copyImgOcr').onclick = () => {
+            navigator.clipboard.writeText(text);
+            QD.toast('Copied to clipboard!');
+          };
+          QD.addHistory(tool.name, file.name, `${text.length} chars`);
+        } catch (e) {
+          prog.hide();
+          QD.toast('OCR Error: ' + e.message);
+        }
+      },
+      onSample: async () => [await QD.makeSampleImage('ocr')],
+      sampleLabel: 'Try Sample Invoice Image'
+    });
+    body.prepend(resEl);
+    body.prepend(dz);
+  },
+
+  // ---------------- IMAGE TO PDF ----------------
+  'image-to-pdf': (body, tool) => {
+    let files = [];
+    const listEl = document.createElement('div');
+    listEl.className = 'file-list';
+    const actEl = document.createElement('div');
+    actEl.className = 'action-bar';
+    const resEl = document.createElement('div');
+
+    const render = () => {
+      QD.renderFileList(listEl, files, i => { files.splice(i, 1); render(); });
+      actEl.innerHTML = '';
+      if (files.length) {
+        const btn = document.createElement('button');
+        btn.className = 'btn btn-primary';
+        btn.textContent = `Convert ${files.length} Image(s) to PDF`;
+        btn.onclick = async () => {
+          const doc = await PDFLib.PDFDocument.create();
+          for (const f of files) {
+            const imgEl = await window.IMAGE_HANDLERS._loadImg(f);
+            const c = document.createElement('canvas');
+            c.width = imgEl.naturalWidth; c.height = imgEl.naturalHeight;
+            c.getContext('2d').drawImage(imgEl, 0, 0);
+            const jpgBytes = await new Promise(r => c.toBlob(b => b.arrayBuffer().then(r), 'image/jpeg', 0.92));
+            const emb = await doc.embedJpg(jpgBytes);
+            const page = doc.addPage([595, 842]);
+            const scale = Math.min(555 / emb.width, 802 / emb.height);
+            const dw = emb.width * scale, dh = emb.height * scale;
+            page.drawImage(emb, { x: (595 - dw) / 2, y: (842 - dh) / 2, width: dw, height: dh });
+          }
+          const blob = new Blob([await doc.save()], { type: 'application/pdf' });
+          QD.showResult(resEl, {
+            title: `Created PDF with ${files.length} image page(s)!`,
+            blob,
+            filename: 'images-combined.pdf',
+            originalSize: files.reduce((s, f) => s + f.size, 0)
+          });
+          QD.addHistory(tool.name, `${files.length} image(s)`, QD.formatBytes(blob.size));
+        };
+        actEl.appendChild(btn);
+      }
+    };
+
+    const dz = QD.buildDropzone({
+      accept: 'image/*',
+      multiple: true,
+      onFiles: added => { files.push(...added); render(); },
+      onSample: async () => [await QD.makeSampleImage('ocr'), await QD.makeSampleImage('passport')],
+      sampleLabel: 'Load 2 Sample Images'
+    });
+    body.append(dz, listEl, actEl, resEl);
+  },
+
+  // ---------------- IMAGE COMPRESSOR (+ EXACT KB TARGET) ----------------
+  'image-compress': (body, tool) => {
+    let file = null;
+    const opts = document.createElement('div');
+    const resEl = document.createElement('div');
+    const dz = QD.buildDropzone({
+      accept: 'image/*',
+      onFiles: async files => {
+        file = files[0];
+        const img = await window.IMAGE_HANDLERS._loadImg(file);
+        opts.innerHTML = `
+          <div class="options-panel">
+            <div style="font-size:0.85rem;margin-bottom:0.65rem;">
+              <strong>${QD.escapeHtml(file.name)}</strong> — ${img.naturalWidth} × ${img.naturalHeight}px (${QD.formatBytes(file.size)})
+            </div>
+            <div class="options-grid">
+              <div class="field">
+                <label>Quality: <span id="qVal">70%</span></label>
+                <input type="range" id="icQual" min="0.1" max="0.95" step="0.05" value="0.7" />
+              </div>
+              <div class="field">
+                <label>Target Max Size (KB, optional)</label>
+                <input type="number" id="icTargetKb" placeholder="e.g., 50 or 100" min="10" />
+              </div>
+            </div>
+            <div class="action-bar">
+              <button class="btn btn-primary" id="runIcBtn">Compress Image</button>
+            </div>
+          </div>
+        `;
+        opts.querySelector('#icQual').oninput = e => {
+          opts.querySelector('#qVal').textContent = Math.round(e.target.value * 100) + '%';
+        };
+        opts.querySelector('#runIcBtn').onclick = async () => {
+          const targetKb = parseInt(opts.querySelector('#icTargetKb').value, 10);
+          let q = parseFloat(opts.querySelector('#icQual').value);
+          let scale = 1;
+          const make = async (qual, sc) => {
+            const c = document.createElement('canvas');
+            c.width = Math.max(100, Math.round(img.naturalWidth * sc));
+            c.height = Math.max(100, Math.round(img.naturalHeight * sc));
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            return new Promise(r => c.toBlob(r, 'image/jpeg', qual));
+          };
+          let blob = await make(q, scale);
+          if (targetKb && blob.size > targetKb * 1024) {
+            for (let step = 0; step < 8 && blob.size > targetKb * 1024; step++) {
+              q = Math.max(0.15, q - 0.12);
+              if (step > 3) scale *= 0.8;
+              blob = await make(q, scale);
+            }
+          }
+          const url = URL.createObjectURL(blob);
+          QD.showResult(resEl, {
+            title: 'Image compressed!',
+            blob,
+            filename: `compressed-${file.name.replace(/\.[^.]+$/, '')}.jpg`,
+            originalSize: file.size,
+            extraHtml: `<div class="preview-area"><img src="${url}" style="max-height:240px;" /></div>`
+          });
+          QD.addHistory(tool.name, file.name, `${QD.formatBytes(file.size)} → ${QD.formatBytes(blob.size)}`);
+        };
+      },
+      onSample: async () => [await QD.makeSampleImage('ocr')]
+    });
+    body.append(dz, opts, resEl);
+  },
+
+  // ---------------- IMAGE RESIZER ----------------
+  'image-resize': (body, tool) => {
+    let file = null;
+    const opts = document.createElement('div');
+    const resEl = document.createElement('div');
+    const dz = QD.buildDropzone({
+      accept: 'image/*',
+      onFiles: async files => {
+        file = files[0];
+        const img = await window.IMAGE_HANDLERS._loadImg(file);
+        opts.innerHTML = `
+          <div class="options-panel">
+            <div class="options-grid">
+              <div class="field">
+                <label>Quick Preset</label>
+                <select id="irPreset">
+                  <option value="">Custom Dimensions</option>
+                  <option value="1080x1080">Instagram Post (1080 × 1080)</option>
+                  <option value="1280x720">YouTube Thumbnail (1280 × 720)</option>
+                  <option value="413x531">Passport Photo (413 × 531)</option>
+                  <option value="1240x1754">A4 Document (1240 × 1754)</option>
+                </select>
+              </div>
+              <div class="field"><label>Width (px)</label><input type="number" id="irW" value="${img.naturalWidth}" /></div>
+              <div class="field"><label>Height (px)</label><input type="number" id="irH" value="${img.naturalHeight}" /></div>
+            </div>
+            <div class="action-bar">
+              <button class="btn btn-primary" id="runIrBtn">Resize & Preview</button>
+            </div>
+          </div>
+        `;
+        opts.querySelector('#irPreset').onchange = e => {
+          if (!e.target.value) return;
+          const [w, h] = e.target.value.split('x');
+          opts.querySelector('#irW').value = w;
+          opts.querySelector('#irH').value = h;
+        };
+        opts.querySelector('#runIrBtn').onclick = async () => {
+          const w = parseInt(opts.querySelector('#irW').value, 10) || img.naturalWidth;
+          const h = parseInt(opts.querySelector('#irH').value, 10) || img.naturalHeight;
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+          QD.showResult(resEl, {
+            title: `Resized to ${w} × ${h}px!`,
+            blob,
+            filename: `resized-${w}x${h}-${file.name}`,
+            originalSize: file.size,
+            extraHtml: `<div class="preview-area"><img src="${URL.createObjectURL(blob)}" style="max-height:240px;" /></div>`
+          });
+          QD.addHistory(tool.name, `${file.name} → ${w}×${h}`, QD.formatBytes(blob.size));
+        };
+      },
+      onSample: async () => [await QD.makeSampleImage('passport')]
+    });
+    body.append(dz, opts, resEl);
+  },
+
+  // ---------------- BATCH FORMAT CONVERTER (ZIP) ----------------
+  'image-convert': (body, tool) => {
+    let files = [];
+    const opts = document.createElement('div');
+    const resEl = document.createElement('div');
+    const dz = QD.buildDropzone({
+      accept: 'image/*',
+      multiple: true,
+      onFiles: added => {
+        files = added;
+        opts.innerHTML = `
+          <div class="options-panel">
+            <div style="font-size:0.85rem;margin-bottom:0.65rem;">Loaded <strong>${files.length}</strong> image(s) for batch conversion.</div>
+            <div class="options-grid">
+              <div class="field">
+                <label>Convert All To</label>
+                <select id="fmtOut">
+                  <option value="image/jpeg|jpg">JPG</option>
+                  <option value="image/png|png">PNG</option>
+                  <option value="image/webp|webp">WebP</option>
+                </select>
+              </div>
+            </div>
+            <div class="action-bar">
+              <button class="btn btn-primary" id="runConvBtn">Convert ${files.length > 1 ? 'All & Download ZIP' : 'Image'}</button>
+            </div>
+          </div>
+        `;
+        opts.querySelector('#runConvBtn').onclick = async () => {
+          const [mime, ext] = opts.querySelector('#fmtOut').value.split('|');
+          if (files.length === 1) {
+            const img = await window.IMAGE_HANDLERS._loadImg(files[0]);
+            const c = document.createElement('canvas');
+            c.width = img.naturalWidth; c.height = img.naturalHeight;
+            c.getContext('2d').drawImage(img, 0, 0);
+            const blob = await new Promise(r => c.toBlob(r, mime, 0.9));
+            QD.showResult(resEl, {
+              title: `Converted to ${ext.toUpperCase()}!`,
+              blob,
+              filename: `${files[0].name.replace(/\.[^.]+$/, '')}.${ext}`,
+              originalSize: files[0].size
+            });
+          } else {
+            const zip = new JSZip();
+            for (const f of files) {
+              const img = await window.IMAGE_HANDLERS._loadImg(f);
+              const c = document.createElement('canvas');
+              c.width = img.naturalWidth; c.height = img.naturalHeight;
+              c.getContext('2d').drawImage(img, 0, 0);
+              const b = await new Promise(r => c.toBlob(r, mime, 0.9));
+              zip.file(`${f.name.replace(/\.[^.]+$/, '')}.${ext}`, b);
+            }
+            const zipBlob = await zip.generateAsync({ type: 'blob' });
+            QD.showResult(resEl, {
+              title: `Batch converted ${files.length} images to ${ext.toUpperCase()}!`,
+              blob: zipBlob,
+              filename: `converted-images-${ext}.zip`
+            });
+          }
+          QD.addHistory(tool.name, `${files.length} file(s) → ${ext.toUpperCase()}`);
+        };
+      },
+      onSample: async () => [await QD.makeSampleImage('ocr'), await QD.makeSampleImage('passport')]
+    });
+    body.append(dz, opts, resEl);
+  },
+
+  // ---------------- ROTATE, FLIP & CROP ----------------
+  'image-crop-rotate': (body, tool) => {
+    let img = null, file = null, angle = 0, flipH = 1, flipV = 1, ratio = '';
+    const opts = document.createElement('div');
+    const resEl = document.createElement('div');
+
+    const drawPreview = () => {
+      const c = opts.querySelector('#rotPreview');
+      if (!c || !img) return;
+      let sw = img.naturalWidth, sh = img.naturalHeight, sx = 0, sy = 0;
+      if (ratio) {
+        const [rw, rh] = ratio.split(':').map(Number);
+        const cur = sw / sh, target = rw / rh;
+        if (cur > target) { sw = sh * target; sx = (img.naturalWidth - sw) / 2; }
+        else { sh = sw / target; sy = (img.naturalHeight - sh) / 2; }
+      }
+      const swap = angle % 180 !== 0;
+      c.width = swap ? sh : sw;
+      c.height = swap ? sw : sh;
+      const ctx = c.getContext('2d');
+      ctx.save();
+      ctx.translate(c.width / 2, c.height / 2);
+      ctx.rotate((angle * Math.PI) / 180);
+      ctx.scale(flipH, flipV);
+      ctx.drawImage(img, sx, sy, sw, sh, -sw / 2, -sh / 2, sw, sh);
+      ctx.restore();
+    };
+
+    const dz = QD.buildDropzone({
+      accept: 'image/*',
+      onFiles: async files => {
+        file = files[0];
+        img = await window.IMAGE_HANDLERS._loadImg(file);
+        angle = 0; flipH = 1; flipV = 1; ratio = '';
+        opts.innerHTML = `
+          <div class="options-panel">
+            <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.75rem;">
+              <button class="btn btn-secondary btn-sm" id="bRot">↻ Rotate 90°</button>
+              <button class="btn btn-secondary btn-sm" id="bFlipH">⇄ Flip H</button>
+              <button class="btn btn-secondary btn-sm" id="bFlipV">⇅ Flip V</button>
+              <select id="bRatio" style="padding:0.35rem 0.6rem;border-radius:8px;border:1px solid var(--border-strong);background:var(--bg-elevated);font-size:0.8rem;">
+                <option value="">No Crop</option>
+                <option value="1:1">Square 1:1</option>
+                <option value="16:9">Landscape 16:9</option>
+                <option value="4:5">Portrait 4:5</option>
+              </select>
+            </div>
+            <div class="preview-area"><canvas id="rotPreview" style="max-height:280px;"></canvas></div>
+            <div class="action-bar"><button class="btn btn-primary" id="saveCr">Download Image</button></div>
+          </div>
+        `;
+        opts.querySelector('#bRot').onclick = () => { angle = (angle + 90) % 360; drawPreview(); };
+        opts.querySelector('#bFlipH').onclick = () => { flipH *= -1; drawPreview(); };
+        opts.querySelector('#bFlipV').onclick = () => { flipV *= -1; drawPreview(); };
+        opts.querySelector('#bRatio').onchange = e => { ratio = e.target.value; drawPreview(); };
+        opts.querySelector('#saveCr').onclick = async () => {
+          const blob = await new Promise(r => opts.querySelector('#rotPreview').toBlob(r, 'image/png'));
+          QD.showResult(resEl, { title: 'Edited image ready!', blob, filename: `edited-${file.name}`, originalSize: file.size });
+          QD.addHistory(tool.name, file.name, QD.formatBytes(blob.size));
+        };
+        drawPreview();
+      },
+      onSample: async () => [await QD.makeSampleImage('passport')]
+    });
+    body.append(dz, opts, resEl);
+  },
+
+  // ---------------- WATERMARK IMAGE ----------------
+  'image-watermark': (body, tool) => {
+    let file = null, img = null;
+    const opts = document.createElement('div');
+    const resEl = document.createElement('div');
+    const dz = QD.buildDropzone({
+      accept: 'image/*',
+      onFiles: async files => {
+        file = files[0];
+        img = await window.IMAGE_HANDLERS._loadImg(file);
+        opts.innerHTML = `
+          <div class="options-panel">
+            <div class="options-grid">
+              <div class="field"><label>Watermark Text</label><input type="text" id="iwTxt" value="© Vicky Demo" /></div>
+              <div class="field"><label>Opacity</label><input type="range" id="iwOp" min="0.1" max="1" step="0.05" value="0.55" /></div>
+              <div class="field"><label>Color</label><input type="color" id="iwCol" value="#ffffff" /></div>
+            </div>
+            <div class="action-bar"><button class="btn btn-primary" id="runIw">Apply Watermark</button></div>
+          </div>
+        `;
+        opts.querySelector('#runIw').onclick = async () => {
+          const c = document.createElement('canvas');
+          c.width = img.naturalWidth; c.height = img.naturalHeight;
+          const ctx = c.getContext('2d');
+          ctx.drawImage(img, 0, 0);
+          ctx.save();
+          ctx.globalAlpha = parseFloat(opts.querySelector('#iwOp').value);
+          ctx.fillStyle = opts.querySelector('#iwCol').value;
+          const fs = Math.max(20, Math.round(c.width * 0.06));
+          ctx.font = `bold ${fs}px Arial, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.fillText(opts.querySelector('#iwTxt').value, c.width / 2, c.height / 2);
+          ctx.restore();
+          const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+          QD.showResult(resEl, {
+            title: 'Watermark added!',
+            blob,
+            filename: `watermarked-${file.name}`,
+            extraHtml: `<div class="preview-area"><img src="${URL.createObjectURL(blob)}" style="max-height:240px;" /></div>`
+          });
+          QD.addHistory(tool.name, file.name, QD.formatBytes(blob.size));
+        };
+      },
+      onSample: async () => [await QD.makeSampleImage('passport')]
+    });
+    body.append(dz, opts, resEl);
+  },
+
+  // ---------------- PASSPORT PHOTO A4 SHEET MAKER ----------------
+  'passport-photo': (body, tool) => {
+    let img = null, file = null;
+    const opts = document.createElement('div');
+    const resEl = document.createElement('div');
+    const dz = QD.buildDropzone({
+      accept: 'image/*',
+      onFiles: async files => {
+        file = files[0];
+        img = await window.IMAGE_HANDLERS._loadImg(file);
+        opts.innerHTML = `
+          <div class="options-panel">
+            <div class="options-grid">
+              <div class="field">
+                <label>Number of Copies on A4 Sheet</label>
+                <select id="ppCount">
+                  <option value="6">6 Copies (3 × 2)</option>
+                  <option value="8" selected>8 Copies (4 × 2)</option>
+                  <option value="12">12 Copies (4 × 3)</option>
+                  <option value="16">16 Copies (4 × 4)</option>
+                </select>
+              </div>
+            </div>
+            <div class="action-bar">
+              <button class="btn btn-primary" id="runPpBtn">Generate A4 Print Sheet</button>
+            </div>
+          </div>
+        `;
+        opts.querySelector('#runPpBtn').onclick = async () => {
+          const count = parseInt(opts.querySelector('#ppCount').value, 10);
+          const cols = count === 6 ? 3 : 4;
+          const rows = Math.ceil(count / cols);
+          const sheet = document.createElement('canvas');
+          sheet.width = 1240; sheet.height = 1754; // A4 @ ~150dpi
+          const ctx = sheet.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, sheet.width, sheet.height);
+
+          const pw = 240, ph = 300, gap = 36;
+          const totalW = cols * pw + (cols - 1) * gap;
+          const startX = (sheet.width - totalW) / 2;
+          const startY = 80;
+
+          for (let i = 0; i < count; i++) {
+            const r = Math.floor(i / cols), c = i % cols;
+            const x = startX + c * (pw + gap);
+            const y = startY + r * (ph + gap);
+            ctx.drawImage(img, x, y, pw, ph);
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(x, y, pw, ph);
+          }
+
+          ctx.fillStyle = '#64748b';
+          ctx.font = '18px Arial, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('QuickDoc Lab — Passport Print Sheet (Created by Vicky)', sheet.width / 2, sheet.height - 36);
+
+          const blob = await new Promise(r => sheet.toBlob(r, 'image/jpeg', 0.94));
+          QD.showResult(resEl, {
+            title: `A4 sheet created with ${count} passport photos!`,
+            blob,
+            filename: `passport-sheet-${count}.jpg`,
+            extraHtml: `<div class="preview-area"><img src="${URL.createObjectURL(blob)}" style="max-height:300px;border:1px solid #e2e8f0;" /></div>`
+          });
+          QD.addHistory(tool.name, `${count} photos on A4`, QD.formatBytes(blob.size));
+        };
+      },
+      onSample: async () => [await QD.makeSampleImage('passport')],
+      sampleLabel: 'Load Sample Photo'
+    });
+    body.append(dz, opts, resEl);
+  },
+
+  // ---------------- AI REMOVE BACKGROUND (PRO PREVIEW) ----------------
+  'image-bg-remove': (body, tool) => {
+    body.innerHTML = `
+      <div class="notice-inline">
+        <i data-lucide="sparkles" style="width:16px;height:16px;flex-shrink:0;margin-top:2px;"></i>
+        <div><strong>Pro / AI API Preview:</strong> One-click AI background removal connects to a vision API (e.g., Remove.bg / RMBG server) in the final production version.</div>
+      </div>
+    `;
+    const resEl = document.createElement('div');
+    const dz = QD.buildDropzone({
+      accept: 'image/*',
+      onFiles: async files => {
+        const url = URL.createObjectURL(files[0]);
+        QD.showResult(resEl, {
+          title: 'AI Background Removal — Ready for API Hookup',
+          warn: true,
+          extraHtml: `<div class="preview-area"><img src="${url}" style="max-height:240px;" /></div>`
+        });
+        QD.addHistory(tool.name, `${files[0].name} (Pro Preview)`);
+      },
+      onSample: async () => [await QD.makeSampleImage('passport')]
+    });
+    body.append(dz, resEl);
+    QD.refreshIcons();
+  }
+};
+
+
+// ===== js/office-tools.js =====
+// Word, Excel & PowerPoint Tools Module — QuickDoc Lab
+// Created by Vicky
+
+window.OFFICE_HANDLERS = {
+  async _extractDocxText(file) {
+    if (file.name.toLowerCase().endsWith('.txt')) return await file.text();
+    const res = await window.mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
+    return res.value || '';
+  },
+
+  async _extractDocxHtml(file) {
+    if (file.name.toLowerCase().endsWith('.txt')) {
+      return `<pre>${QD.escapeHtml(await file.text())}</pre>`;
+    }
+    const res = await window.mammoth.convertToHtml({ arrayBuffer: await file.arrayBuffer() });
+    return res.value || '';
+  },
+
+  // ================= WORD TOOLS =================
+  'word-to-pdf': (body, tool) => {
+    const resEl = document.createElement('div');
+    const dz = QD.buildDropzone({
+      accept: '.docx,.txt',
+      onFiles: async files => {
+        const f = files[0];
+        const text = await window.OFFICE_HANDLERS._extractDocxText(f);
+        const blob = await QD.textLinesToPdfBlob(text, f.name.replace(/\.[^.]+$/, ''));
+        QD.showResult(resEl, {
+          title: 'Converted Word document to PDF!',
+          blob,
+          filename: `${f.name.replace(/\.[^.]+$/, '')}.pdf`,
+          originalSize: f.size,
+          extraHtml: `<div class="preview-area"><pre>${QD.escapeHtml(text.slice(0, 800))}</pre></div>`
+        });
+        QD.addHistory(tool.name, f.name, QD.formatBytes(blob.size));
+      },
+      onSample: async () => [new File([
+        'QuickDoc Lab — Sample Word Document\n\nClient Demo Overview\nThis sample document demonstrates instant browser-side conversion to PDF, text, HTML, and word statistics.\n\nCreated by Vicky'
+      ], 'sample-report.txt', { type: 'text/plain' })],
+      sampleLabel: 'Try with Sample Doc'
+    });
+    body.append(dz, resEl);
+  },
+
+  'pdf-to-word': (body, tool) => {
+    body.innerHTML = `
+      <div class="notice-inline">
+        <i data-lucide="info" style="width:16px;height:16px;flex-shrink:0;margin-top:2px;"></i>
+        <div><strong>Demo Conversion:</strong> Extracts PDF text into a Word-compatible <code>.doc</code> file directly in your browser. Complex layout preservation uses a server engine in the final build.</div>
+      </div>
+    `;
+    const resEl = document.createElement('div');
+    const dz = QD.buildDropzone({
+      accept: '.pdf',
+      onFiles: async files => {
+        const f = files[0];
+        const buf = await f.arrayBuffer();
+        const pdf = await window.pdfjsLib.getDocument({ data: buf.slice(0) }).promise;
+        let html = `<html><head><meta charset="utf-8"></head><body><h1>${QD.escapeHtml(f.name)}</h1>`;
+        for (let i = 1; i <= pdf.numPages; i++) {
+          const pg = await pdf.getPage(i);
+          const tc = await pg.getTextContent();
+          const txt = tc.items.map(x => x.str).join(' ');
+          html += `<h3>Page ${i}</h3><p>${QD.escapeHtml(txt)}</p>`;
+        }
+        html += `<hr/><p><small>Exported by QuickDoc Lab (Demo Version) — Created by Vicky</small></p></body></html>`;
+        const blob = new Blob([html], { type: 'application/msword' });
+        QD.showResult(resEl, {
+          title: `Exported ${pdf.numPages} PDF page(s) to Word (.doc)!`,
+          blob,
+          filename: `${f.name.replace(/\.pdf$/i, '')}.doc`,
+          originalSize: f.size
+        });
+        QD.addHistory(tool.name, f.name, QD.formatBytes(blob.size));
+      },
+      onSample: async () => [await QD.makeSamplePdf('PDF to Word Demo', 2)]
+    });
+    body.append(dz, resEl);
+    QD.refreshIcons();
+  },
+
+  'word-to-text': (body, tool) => {
+    const resEl = document.createElement('div');
+    const dz = QD.buildDropzone({
+      accept: '.docx,.txt',
+      onFiles: async files => {
+        const f = files[0];
+        const text = await window.OFFICE_HANDLERS._extractDocxText(f);
+        const html = await window.OFFICE_HANDLERS._extractDocxHtml(f);
+        QD.showResult(resEl, {
+          title: 'Extracted Text & HTML from document!',
+          blob: new Blob([text], { type: 'text/plain;charset=utf-8' }),
+          filename: `${f.name.replace(/\.[^.]+$/, '')}.txt`,
+          extraHtml: `
+            <div class="action-bar" style="margin-top:0;margin-bottom:0.65rem;">
+              <button class="btn btn-secondary btn-sm" id="dlHtmlBtn">Download .HTML</button>
+              <button class="btn btn-secondary btn-sm" id="copyWBtn">Copy Plain Text</button>
+            </div>
+            <div class="preview-area">${html}</div>
+          `
+        });
+        resEl.querySelector('#dlHtmlBtn').onclick = () => QD.downloadText(html, `${f.name.replace(/\.[^.]+$/, '')}.html`, 'text/html');
+        resEl.querySelector('#copyWBtn').onclick = () => { navigator.clipboard.writeText(text); QD.toast('Copied!'); };
+        QD.addHistory(tool.name, f.name);
+      }
+    });
+    body.append(dz, resEl);
+  },
+
+  'word-stats': (body, tool) => {
+    const resEl = document.createElement('div');
+    const dz = QD.buildDropzone({
+      accept: '.docx,.txt',
+      onFiles: async files => {
+        const f = files[0];
+        const text = await window.OFFICE_HANDLERS._extractDocxText(f);
+        const words = (text.trim().match(/\S+/g) || []).length;
+        const chars = text.length;
+        const lines = text.split(/\r?\n/).length;
+        const readMin = Math.max(1, Math.ceil(words / 200));
+        QD.showResult(resEl, {
+          title: `Document Analytics — ${f.name}`,
+          extraHtml: `
+            <div class="options-grid" style="margin-bottom:0.75rem;">
+              <div class="history-card"><strong>${words}</strong><span>Words</span></div>
+              <div class="history-card"><strong>${chars}</strong><span>Characters</span></div>
+              <div class="history-card"><strong>${lines}</strong><span>Lines</span></div>
+              <div class="history-card"><strong>~${readMin} min</strong><span>Reading Time</span></div>
+            </div>
+            <div class="preview-area"><pre>${QD.escapeHtml(text)}</pre></div>
+          `
+        });
+        QD.addHistory(tool.name, `${f.name} (${words} words)`);
+      },
+      onSample: async () => [new File([
+        'QuickDoc Lab Demo Document\n\nWord analytics instantly count words, characters, lines, and reading time inside your browser.\nBuilt by Vicky for fast client demonstrations.'
+      ], 'sample-article.txt', { type: 'text/plain' })]
+    });
+    body.append(dz, resEl);
+  },
+
+  'word-merge': (body, tool) => {
+    let files = [];
+    const listEl = document.createElement('div');
+    listEl.className = 'file-list';
+    const actEl = document.createElement('div');
+    actEl.className = 'action-bar';
+    const resEl = document.createElement('div');
+
+    const render = () => {
+      QD.renderFileList(listEl, files, i => { files.splice(i, 1); render(); });
+      actEl.innerHTML = '';
+      if (files.length >= 2) {
+        const btn = document.createElement('button');
+        btn.className = 'btn btn-primary';
+        btn.textContent = `Merge ${files.length} Documents`;
+        btn.onclick = async () => {
+          let combined = '';
+          for (const f of files) {
+            combined += `\n\n===== ${f.name} =====\n\n`;
+            combined += await window.OFFICE_HANDLERS._extractDocxText(f);
+          }
+          const blob = new Blob([combined.trim()], { type: 'application/msword' });
+          QD.showResult(resEl, {
+            title: `Merged ${files.length} documents!`,
+            blob,
+            filename: 'merged-document.doc'
+          });
+          QD.addHistory(tool.name, `Merged ${files.length} docs`);
+        };
+        actEl.appendChild(btn);
+      }
+    };
+
+    const dz = QD.buildDropzone({
+      accept: '.docx,.txt',
+      multiple: true,
+      onFiles: added => { files.push(...added); render(); },
+      onSample: async () => [
+        new File(['Section A: Introduction\nWelcome to QuickDoc Lab demo.'], 'part-1.txt', { type: 'text/plain' }),
+        new File(['Section B: Summary\nAll files combined by Vicky.'], 'part-2.txt', { type: 'text/plain' })
+      ]
+    });
+    body.append(dz, listEl, actEl, resEl);
+  },
+
+  // ================= EXCEL TOOLS =================
+  'excel-viewer': (body, tool) => {
+    let rows = [];
+    let file = null;
+    const area = document.createElement('div');
+    const resEl = document.createElement('div');
+
+    const renderTable = () => {
+      const thead = rows[0] ? `<tr>${rows[0].map(c => `<th>${QD.escapeHtml(c ?? '')}</th>`).join('')}</tr>` : '';
+      const tbody = rows.slice(1).map(r => `<tr>${r.map(c => `<td>${QD.escapeHtml(c ?? '')}</td>`).join('')}</tr>`).join('');
+      const wrap = area.querySelector('#xlTableWrap');
+      if (wrap) wrap.innerHTML = `<table class="data-table"><thead>${thead}</thead><tbody>${tbody}</tbody></table>`;
+      const meta = area.querySelector('#xlMeta');
+      if (meta) meta.textContent = `${Math.max(0, rows.length - 1)} data rows loaded`;
+    };
+
+    const dz = QD.buildDropzone({
+      accept: '.xlsx,.xls,.csv',
+      onFiles: async files => {
+        file = files[0];
+        const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+        const ws = wb.Sheets[wb.SheetNames[0]];
+        rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+        area.innerHTML = `
+          <div class="options-panel">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.75rem;">
+              <strong id="xlMeta"></strong>
+              <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+                <button class="btn btn-secondary btn-sm" id="cleanBlank">Remove Blank Rows</button>
+                <button class="btn btn-secondary btn-sm" id="cleanDup">Remove Duplicates</button>
+                <button class="btn btn-secondary btn-sm" id="cleanTrim">Trim Spaces</button>
+                <button class="btn btn-primary btn-sm" id="dlCleanXl">Download Cleaned .XLSX</button>
+              </div>
+            </div>
+            <div class="data-table-wrap" id="xlTableWrap"></div>
+          </div>
+        `;
+        renderTable();
+        area.querySelector('#cleanBlank').onclick = () => {
+          rows = rows.filter(r => r.some(c => String(c ?? '').trim() !== ''));
+          renderTable(); QD.toast('Removed blank rows!');
+        };
+        area.querySelector('#cleanDup').onclick = () => {
+          const seen = new Set();
+          rows = rows.filter((r, i) => {
+            if (i === 0) return true;
+            const key = JSON.stringify(r);
+            if (seen.has(key)) return false;
+            seen.add(key); return true;
+          });
+          renderTable(); QD.toast('Removed duplicate rows!');
+        };
+        area.querySelector('#cleanTrim').onclick = () => {
+          rows = rows.map(r => r.map(c => typeof c === 'string' ? c.trim() : c));
+          renderTable(); QD.toast('Trimmed extra whitespace!');
+        };
+        area.querySelector('#dlCleanXl').onclick = () => {
+          const ws = XLSX.utils.aoa_to_sheet(rows);
+          const wb = XLSX.utils.book_new();
+          XLSX.utils.book_append_sheet(wb, ws, 'Cleaned');
+          const out = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+          const blob = new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+          QD.showResult(resEl, { title: 'Cleaned Excel workbook ready!', blob, filename: `cleaned-${file.name.replace(/\.[^.]+$/, '')}.xlsx` });
+          QD.addHistory(tool.name, `${file.name} (${rows.length - 1} rows)`);
+        };
+      },
+      onSample: async () => [await QD.makeSampleExcel()],
+      sampleLabel: 'Load Sample Excel Sheet'
+    });
+    body.append(dz, area, resEl);
+  },
+
+  'excel-to-csv-json': (body, tool) => {
+    let file = null;
+    const opts = document.createElement('div');
+    const resEl = document.createElement('div');
+    const dz = QD.buildDropzone({
+      accept: '.xlsx,.xls,.csv,.json',
+      onFiles: files => {
+        file = files[0];
+        opts.innerHTML = `
+          <div class="options-panel">
+            <div class="options-grid">
+              <div class="field">
+                <label>Convert "${QD.escapeHtml(file.name)}" To</label>
+                <select id="xlOutFmt">
+                  <option value="xlsx">Excel (.xlsx)</option>
+                  <option value="csv">CSV (.csv)</option>
+                  <option value="json">JSON (.json)</option>
+                </select>
+              </div>
+            </div>
+            <div class="action-bar"><button class="btn btn-primary" id="runXlConv">Convert Now</button></div>
+          </div>
+        `;
+        opts.querySelector('#runXlConv').onclick = async () => {
+          const fmt = opts.querySelector('#xlOutFmt').value;
+          const base = file.name.replace(/\.[^.]+$/, '');
+          let wb;
+          if (file.name.toLowerCase().endsWith('.json')) {
+            const json = JSON.parse(await file.text());
+            const ws = XLSX.utils.json_to_sheet(Array.isArray(json) ? json : [json]);
+            wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'Data');
+          } else {
+            wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+          }
+          const ws = wb.Sheets[wb.SheetNames[0]];
+          let blob;
+          if (fmt === 'csv') {
+            blob = new Blob([XLSX.utils.sheet_to_csv(ws)], { type: 'text/csv;charset=utf-8' });
+          } else if (fmt === 'json') {
+            blob = new Blob([JSON.stringify(XLSX.utils.sheet_to_json(ws), null, 2)], { type: 'application/json' });
+          } else {
+            const out = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+            blob = new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+          }
+          QD.showResult(resEl, { title: `Converted to ${fmt.toUpperCase()}!`, blob, filename: `${base}.${fmt}` });
+          QD.addHistory(tool.name, `${file.name} → ${fmt.toUpperCase()}`);
+        };
+      },
+      onSample: async () => [await QD.makeSampleExcel()]
+    });
+    body.append(dz, opts, resEl);
+  },
+
+  'excel-to-pdf': (body, tool) => {
+    const resEl = document.createElement('div');
+    const dz = QD.buildDropzone({
+      accept: '.xlsx,.xls,.csv',
+      onFiles: async files => {
+        const f = files[0];
+        const wb = XLSX.read(await f.arrayBuffer(), { type: 'array' });
+        const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '' });
+        const txt = rows.map(r => r.map(c => String(c ?? '').padEnd(14).slice(0, 14)).join(' | ')).join('\n');
+        const blob = await QD.textLinesToPdfBlob(txt, `Spreadsheet: ${f.name}`);
+        QD.showResult(resEl, { title: 'Excel exported to PDF!', blob, filename: `${f.name.replace(/\.[^.]+$/, '')}.pdf`, originalSize: f.size });
+        QD.addHistory(tool.name, f.name, QD.formatBytes(blob.size));
+      },
+      onSample: async () => [await QD.makeSampleExcel()]
+    });
+    body.append(dz, resEl);
+  },
+
+  'excel-merge': (body, tool) => {
+    let files = [];
+    const listEl = document.createElement('div'); listEl.className = 'file-list';
+    const actEl = document.createElement('div'); actEl.className = 'action-bar';
+    const resEl = document.createElement('div');
+    const render = () => {
+      QD.renderFileList(listEl, files, i => { files.splice(i, 1); render(); });
+      actEl.innerHTML = '';
+      if (files.length >= 2) {
+        const btn = document.createElement('button');
+        btn.className = 'btn btn-primary';
+        btn.textContent = `Merge ${files.length} Files into One Workbook`;
+        btn.onclick = async () => {
+          const outWb = XLSX.utils.book_new();
+          for (let i = 0; i < files.length; i++) {
+            const wb = XLSX.read(await files[i].arrayBuffer(), { type: 'array' });
+            const ws = wb.Sheets[wb.SheetNames[0]];
+            const name = files[i].name.replace(/\.[^.]+$/, '').slice(0, 26) || `Sheet${i + 1}`;
+            XLSX.utils.book_append_sheet(outWb, ws, `${name}_${i + 1}`);
+          }
+          const out = XLSX.write(outWb, { bookType: 'xlsx', type: 'array' });
+          const blob = new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+          QD.showResult(resEl, { title: `Combined ${files.length} files into multi-sheet Excel!`, blob, filename: 'merged-workbook.xlsx' });
+          QD.addHistory(tool.name, `${files.length} sheets merged`);
+        };
+        actEl.appendChild(btn);
+      }
+    };
+    const dz = QD.buildDropzone({
+      accept: '.xlsx,.xls,.csv',
+      multiple: true,
+      onFiles: added => { files.push(...added); render(); },
+      onSample: async () => [await QD.makeSampleExcel(), await QD.makeSampleExcel()]
+    });
+    body.append(dz, listEl, actEl, resEl);
+  },
+
+  'pdf-to-excel': (body, tool) => {
+    const resEl = document.createElement('div');
+    const dz = QD.buildDropzone({
+      accept: '.pdf',
+      onFiles: async files => {
+        const f = files[0];
+        const buf = await f.arrayBuffer();
+        const pdf = await window.pdfjsLib.getDocument({ data: buf.slice(0) }).promise;
+        const rows = [['Page', 'Extracted Text']];
+        for (let i = 1; i <= pdf.numPages; i++) {
+          const p = await pdf.getPage(i);
+          const tc = await p.getTextContent();
+          rows.push([`Page ${i}`, tc.items.map(it => it.str).join(' ')]);
+        }
+        const csv = XLSX.utils.sheet_to_csv(XLSX.utils.aoa_to_sheet(rows));
+        QD.showResult(resEl, {
+          title: 'PDF extracted to Excel-ready CSV (Demo)!',
+          warn: true,
+          blob: new Blob([csv], { type: 'text/csv;charset=utf-8' }),
+          filename: `${f.name.replace(/\.pdf$/i, '')}.csv`
+        });
+        QD.addHistory(tool.name, f.name);
+      },
+      onSample: async () => [await QD.makeSamplePdf('PDF Table Demo', 2)]
+    });
+    body.append(dz, resEl);
+  },
+
+  // ================= POWERPOINT TOOLS =================
+  'images-to-ppt': (body, tool) => {
+    let files = [];
+    const listEl = document.createElement('div'); listEl.className = 'file-list';
+    const actEl = document.createElement('div'); actEl.className = 'action-bar';
+    const resEl = document.createElement('div');
+
+    const render = () => {
+      QD.renderFileList(listEl, files, i => { files.splice(i, 1); render(); });
+      actEl.innerHTML = '';
+      if (files.length) {
+        const btn = document.createElement('button');
+        btn.className = 'btn btn-primary';
+        btn.textContent = `Create PPTX (${files.length} Slide${files.length > 1 ? 's' : ''})`;
+        btn.onclick = async () => {
+          const pptx = new PptxGenJS();
+          pptx.author = 'Vicky';
+          pptx.title = 'QuickDoc Lab Presentation';
+          for (const f of files) {
+            const dataUrl = await new Promise(r => {
+              const rd = new FileReader();
+              rd.onload = () => r(rd.result);
+              rd.readAsDataURL(f);
+            });
+            const slide = pptx.addSlide();
+            slide.addImage({ data: dataUrl, x: 0.4, y: 0.4, w: 9.2, h: 4.8, sizing: { type: 'contain', w: 9.2, h: 4.8 } });
+          }
+          const blob = await pptx.write({ outputType: 'blob' });
+          QD.showResult(resEl, {
+            title: `PowerPoint presentation created (${files.length} slides)!`,
+            blob,
+            filename: 'quickdoc-slides.pptx'
+          });
+          QD.addHistory(tool.name, `${files.length} slides`, QD.formatBytes(blob.size));
+        };
+        actEl.appendChild(btn);
+      }
+    };
+    const dz = QD.buildDropzone({
+      accept: 'image/*',
+      multiple: true,
+      onFiles: added => { files.push(...added); render(); },
+      onSample: async () => [await QD.makeSampleImage('ocr'), await QD.makeSampleImage('passport')],
+      sampleLabel: 'Load 2 Sample Slides'
+    });
+    body.append(dz, listEl, actEl, resEl);
+  },
+
+  'pdf-to-ppt': (body, tool) => {
+    const prog = QD.createProgress(body);
+    const resEl = document.createElement('div');
+    const dz = QD.buildDropzone({
+      accept: '.pdf',
+      onFiles: async files => {
+        const f = files[0];
+        const buf = await f.arrayBuffer();
+        const pdf = await window.pdfjsLib.getDocument({ data: buf.slice(0) }).promise;
+        const pptx = new PptxGenJS();
+        for (let i = 1; i <= pdf.numPages; i++) {
+          prog.show((i / pdf.numPages) * 90, `Converting page ${i}/${pdf.numPages} to slide...`);
+          const { canvas } = await QD.renderPdfPageToCanvas(buf, i, 1.4);
+          const slide = pptx.addSlide();
+          slide.addImage({ data: canvas.toDataURL('image/jpeg', 0.88), x: 0.3, y: 0.2, w: 9.4, h: 5.2, sizing: { type: 'contain', w: 9.4, h: 5.2 } });
+        }
+        const blob = await pptx.write({ outputType: 'blob' });
+        prog.hide();
+        QD.showResult(resEl, {
+          title: `Converted ${pdf.numPages} PDF page(s) to PPTX!`,
+          blob,
+          filename: `${f.name.replace(/\.pdf$/i, '')}.pptx`
+        });
+        QD.addHistory(tool.name, `${f.name} (${pdf.numPages} slides)`, QD.formatBytes(blob.size));
+      },
+      onSample: async () => [await QD.makeSamplePdf('Presentation Demo', 3)]
+    });
+    body.prepend(resEl);
+    body.prepend(dz);
+  },
+
+  'ppt-to-pdf': (body, tool) => {
+    body.innerHTML = `
+      <div class="notice-inline">
+        <i data-lucide="info" style="width:16px;height:16px;flex-shrink:0;margin-top:2px;"></i>
+        <div><strong>Server Engine Preview:</strong> Pixel-perfect PPTX-to-PDF rendering (keeping animations, SmartArt & fonts) uses LibreOffice / headless converter on the backend in the final production build.</div>
+      </div>
+    `;
+    const resEl = document.createElement('div');
+    const dz = QD.buildDropzone({
+      accept: '.pptx,.ppt',
+      onFiles: files => {
+        QD.showResult(resEl, {
+          title: `Ready for Backend Conversion: ${files[0].name}`,
+          warn: true,
+          extraHtml: `<div style="font-size:0.82rem;color:var(--text-muted);">File size: ${QD.formatBytes(files[0].size)}. Connect the LibreOffice API endpoint in production for instant PDF output.</div>`
+        });
+        QD.addHistory(tool.name, `${files[0].name} (Preview)`);
+      }
+    });
+    body.append(dz, resEl);
+    QD.refreshIcons();
+  },
+
+  'ppt-info': (body, tool) => {
+    const resEl = document.createElement('div');
+    const dz = QD.buildDropzone({
+      accept: '.pptx',
+      onFiles: async files => {
+        const f = files[0];
+        const zip = await JSZip.loadAsync(await f.arrayBuffer());
+        const slideFiles = Object.keys(zip.files).filter(k => /^ppt\/slides\/slide\d+\.xml$/.test(k)).sort();
+        let text = '';
+        for (const sf of slideFiles) {
+          const xml = await zip.files[sf].async('text');
+          const matches = (xml.match(/<a:t[^>]*>([^<]*)<\/a:t>/g) || []).map(m => m.replace(/<[^>]+>/g, ''));
+          text += `--- ${sf.split('/').pop()} ---\n${matches.join(' ')}\n\n`;
+        }
+        QD.showResult(resEl, {
+          title: `Found ${slideFiles.length} slide(s) inside ${f.name}!`,
+          blob: new Blob([text], { type: 'text/plain;charset=utf-8' }),
+          filename: `${f.name.replace(/\.pptx$/i, '')}-slides-text.txt`,
+          extraHtml: `<div class="preview-area"><pre>${QD.escapeHtml(text || '(No text found on slides)')}</pre></div>`
+        });
+        QD.addHistory(tool.name, `${f.name} (${slideFiles.length} slides)`);
+      }
+    });
+    body.append(dz, resEl);
+  }
+};
+
+
+// ===== js/utility-tools.js =====
+// Utility & Bonus Tools Module — QuickDoc Lab
+// Created by Vicky
+
+window.UTIL_HANDLERS = {
+  // ---------------- ZIP CREATOR & EXTRACTOR ----------------
+  'zip-creator': (body, tool) => {
+    let files = [];
+    const listEl = document.createElement('div'); listEl.className = 'file-list';
+    const actEl = document.createElement('div'); actEl.className = 'action-bar';
+    const resEl = document.createElement('div');
+
+    const render = () => {
+      QD.renderFileList(listEl, files, i => { files.splice(i, 1); render(); });
+      actEl.innerHTML = '';
+      if (!files.length) return;
+      const isSingleZip = files.length === 1 && files[0].name.toLowerCase().endsWith('.zip');
+      const btn = document.createElement('button');
+      btn.className = 'btn btn-primary';
+      btn.textContent = isSingleZip ? 'Inspect & Extract ZIP Contents' : `Create ZIP (${files.length} File${files.length > 1 ? 's' : ''})`;
+      btn.onclick = async () => {
+        if (isSingleZip) {
+          const zip = await JSZip.loadAsync(await files[0].arrayBuffer());
+          const entries = Object.values(zip.files).filter(e => !e.dir);
+          const html = entries.map(e => `
+            <div class="file-item" style="margin-bottom:0.35rem;">
+              <span class="file-item-name">${QD.escapeHtml(e.name)}</span>
+              <button class="btn btn-secondary btn-sm" data-ext="${QD.escapeHtml(e.name)}">Download</button>
+            </div>
+          `).join('');
+          QD.showResult(resEl, {
+            title: `Found ${entries.length} file(s) inside ZIP!`,
+            extraHtml: `<div class="preview-area">${html || 'ZIP is empty'}</div>`
+          });
+          resEl.querySelectorAll('[data-ext]').forEach(b => {
+            b.onclick = async () => {
+              const name = b.dataset.ext;
+              const blob = await zip.files[name].async('blob');
+              QD.downloadBlob(blob, name.split('/').pop());
+            };
+          });
+          QD.addHistory(tool.name, `Extracted ${files[0].name} (${entries.length} files)`);
+        } else {
+          const zip = new JSZip();
+          for (const f of files) zip.file(f.name, f);
+          const blob = await zip.generateAsync({ type: 'blob' });
+          QD.showResult(resEl, {
+            title: `Created ZIP with ${files.length} file(s)!`,
+            blob,
+            filename: 'quickdoc-bundle.zip',
+            originalSize: files.reduce((s, f) => s + f.size, 0)
+          });
+          QD.addHistory(tool.name, `Zipped ${files.length} files`, QD.formatBytes(blob.size));
+        }
+      };
+      actEl.appendChild(btn);
+    };
+
+    const dz = QD.buildDropzone({
+      accept: '*/*',
+      multiple: true,
+      label: 'Drop multiple files to ZIP — or drop 1 .zip file to extract',
+      onFiles: added => { files.push(...added); render(); },
+      onSample: async () => [await QD.makeSamplePdf('Zip Sample', 1), await QD.makeSampleImage('ocr')]
+    });
+    body.append(dz, listEl, actEl, resEl);
+  },
+
+  // ---------------- COMPARE TEXT / DOCS DIFF ----------------
+  'compare-diff': (body, tool) => {
+    body.innerHTML = `
+      <div class="options-panel">
+        <div class="options-grid">
+          <div class="field">
+            <label>Original Text (Version A)</label>
+            <textarea id="diffA" rows="6">QuickDoc Lab Demo Version
+Total Price: Rs. 15,000
+Delivery: 10 Days
+Created by Vicky</textarea>
+          </div>
+          <div class="field">
+            <label>Updated Text (Version B)</label>
+            <textarea id="diffB" rows="6">QuickDoc Lab Final Version
+Total Price: Rs. 18,500
+Delivery: 7 Days
+Created by Vicky</textarea>
+          </div>
+        </div>
+        <div class="action-bar">
+          <button class="btn btn-primary" id="runDiffBtn">Compare Differences</button>
+        </div>
+      </div>
+      <div id="diffRes"></div>
+    `;
+    body.querySelector('#runDiffBtn').onclick = () => {
+      const aLines = body.querySelector('#diffA').value.split(/\r?\n/);
+      const bLines = body.querySelector('#diffB').value.split(/\r?\n/);
+      const max = Math.max(aLines.length, bLines.length);
+      let html = '';
+      let diffs = 0;
+      for (let i = 0; i < max; i++) {
+        const a = aLines[i] ?? '';
+        const b = bLines[i] ?? '';
+        if (a === b) {
+          html += `<div>Line ${i + 1}: ${QD.escapeHtml(a)}</div>`;
+        } else {
+          diffs++;
+          html += `<div>Line ${i + 1}: <span class="diff-rem">${QD.escapeHtml(a)}</span> → <span class="diff-add">${QD.escapeHtml(b)}</span></div>`;
+        }
+      }
+      QD.showResult(body.querySelector('#diffRes'), {
+        title: `Comparison complete — ${diffs} line difference(s) found.`,
+        extraHtml: `<div class="preview-area diff-box">${html}</div>`
+      });
+      QD.addHistory(tool.name, `${diffs} line(s) changed`);
+    };
+  },
+
+  // ---------------- QR CODE GENERATOR ----------------
+  'qr-generator': (body, tool) => {
+    body.innerHTML = `
+      <div class="options-panel">
+        <div class="options-grid">
+          <div class="field">
+            <label>URL, Text, Phone, or UPI Link</label>
+            <input type="text" id="qrText" value="https://quickdoc-lab.demo" placeholder="Enter URL or text..." />
+          </div>
+          <div class="field">
+            <label>QR Size (px)</label>
+            <select id="qrSize">
+              <option value="200">200 × 200</option>
+              <option value="300" selected>300 × 300</option>
+              <option value="420">420 × 420</option>
+            </select>
+          </div>
+        </div>
+        <div class="action-bar">
+          <button class="btn btn-primary" id="genQrBtn">Generate QR Code</button>
+          <button class="btn btn-success" id="dlQrBtn" style="display:none;">Download PNG</button>
+        </div>
+        <div class="preview-area" id="qrStage" style="display:flex;justify-content:center;padding:1.25rem;margin-top:1rem;"></div>
+      </div>
+    `;
+    const render = () => {
+      const txt = body.querySelector('#qrText').value.trim() || 'QuickDoc Lab';
+      const sz = parseInt(body.querySelector('#qrSize').value, 10) || 300;
+      const stage = body.querySelector('#qrStage');
+      stage.innerHTML = '';
+      new QRCode(stage, { text: txt, width: sz, height: sz, colorDark: '#0f172a', colorLight: '#ffffff' });
+      const dl = body.querySelector('#dlQrBtn');
+      dl.style.display = 'inline-flex';
+      dl.onclick = () => {
+        const c = stage.querySelector('canvas');
+        if (c) c.toBlob(b => QD.downloadBlob(b, 'quickdoc-qr.png'), 'image/png');
+      };
+      QD.addHistory(tool.name, txt.slice(0, 32));
+    };
+    body.querySelector('#genQrBtn').onclick = render;
+    render();
+  },
+
+  // ---------------- UNIVERSAL CONVERTER HUB ----------------
+  'universal-hub': (body) => {
+    const resEl = document.createElement('div');
+    const dz = QD.buildDropzone({
+      accept: '*/*',
+      label: 'Drop any file (PDF, DOCX, XLSX, PPTX, Image, ZIP) to find matching tools',
+      onFiles: files => {
+        const f = files[0];
+        const ext = f.name.split('.').pop().toLowerCase();
+        let cat = 'utility';
+        if (ext === 'pdf') cat = 'pdf';
+        else if (['doc', 'docx', 'txt', 'md'].includes(ext)) cat = 'word';
+        else if (['xls', 'xlsx', 'csv', 'json'].includes(ext)) cat = 'excel';
+        else if (['ppt', 'pptx'].includes(ext)) cat = 'ppt';
+        else if (['png', 'jpg', 'jpeg', 'webp', 'bmp'].includes(ext)) cat = 'image';
+
+        const matches = window.TOOLS_CATALOG.filter(t => t.category === cat || t.id === 'zip-creator');
+        resEl.innerHTML = `
+          <div class="options-panel">
+            <div style="margin-bottom:0.75rem;font-size:0.88rem;">
+              Detected <strong>${QD.escapeHtml(f.name)}</strong> (<code>.${ext}</code>, ${QD.formatBytes(f.size)}) — Recommended tools:
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+              ${matches.map(m => `<button class="btn btn-secondary btn-sm" data-open="${m.id}">${QD.escapeHtml(m.name)}</button>`).join('')}
+            </div>
+          </div>
+        `;
+        resEl.querySelectorAll('[data-open]').forEach(b => {
+          b.onclick = () => window.APP.openTool(b.dataset.open);
+        });
+      }
+    });
+    body.append(dz, resEl);
+  },
+
+  // ---------------- AI PRO ROADMAP PREVIEW ----------------
+  'ai-roadmap': (body) => {
+    body.innerHTML = `
+      <div class="notice-inline">
+        <i data-lucide="sparkles" style="width:16px;height:16px;flex-shrink:0;margin-top:2px;"></i>
+        <div><strong>Future Pro Modules (Roadmap Preview):</strong> Showcase of AI &amp; SaaS features that can be added in the final production version by Vicky.</div>
+      </div>
+      <div class="options-grid">
+        <div class="history-card"><strong>AI Summarize PDF</strong><span>Instant executive summary &amp; key bullet points from long reports.</span></div>
+        <div class="history-card"><strong>AI Translate (Hindi / English+)</strong><span>Translate full documents while keeping formatting intact.</span></div>
+        <div class="history-card"><strong>Chat with Document</strong><span>Ask natural-language questions across PDF, Word &amp; Excel files.</span></div>
+        <div class="history-card"><strong>Cloud Accounts &amp; Plans</strong><span>User login, saved files history, credit limits &amp; Razorpay/Stripe billing.</span></div>
+      </div>
+    `;
+    QD.refreshIcons();
+  }
+};
+
+
+// ===== js/app.js =====
+// Main Application Controller — QuickDoc Lab (Demo Version)
+// Created by Vicky
+
+window.APP = {
+  activeCategory: 'all',
+  searchQuery: '',
+
+  init() {
+    this.initTheme();
+    this.initPWA();
+    this.renderTabs();
+    this.renderTools();
+    this.bindEvents();
+    QD.renderHistory();
+    QD.refreshIcons();
+  },
+
+  initPWA() {
+    // Only register Service Worker on http/https origins (not file://)
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    let deferredPrompt = null;
+    const btn = document.getElementById('installAppBtn');
+    if (!btn) return;
+
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferredPrompt = e;
+      btn.style.display = 'inline-flex';
+      QD.refreshIcons();
+    });
+
+    btn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const choice = await deferredPrompt.userChoice;
+      if (choice.outcome === 'accepted') {
+        QD.toast('QuickDoc Lab installed!');
+        btn.style.display = 'none';
+      }
+      deferredPrompt = null;
+    });
+
+    window.addEventListener('appinstalled', () => {
+      btn.style.display = 'none';
+      QD.toast('QuickDoc Lab added to your device!');
+    });
+  },
+
+  initTheme() {
+    const saved = localStorage.getItem('qd_theme') || 'light';
+    document.documentElement.setAttribute('data-theme', saved);
+    this.updateThemeIcon(saved);
+  },
+
+  updateThemeIcon(theme) {
+    const icon = document.getElementById('themeIcon');
+    if (icon) icon.setAttribute('data-lucide', theme === 'dark' ? 'sun' : 'moon');
+    QD.refreshIcons();
+  },
+
+  toggleTheme() {
+    const cur = document.documentElement.getAttribute('data-theme');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('qd_theme', next);
+    this.updateThemeIcon(next);
+  },
+
+  renderTabs() {
+    const container = document.getElementById('categoryTabs');
+    const counts = { all: window.TOOLS_CATALOG.length };
+    window.TOOLS_CATALOG.forEach(t => {
+      counts[t.category] = (counts[t.category] || 0) + 1;
+    });
+    container.innerHTML = Object.entries(window.CATEGORY_META).map(([key, meta]) => `
+      <button class="tab-btn${this.activeCategory === key ? ' active' : ''}" data-cat="${key}">
+        <i data-lucide="${meta.icon}" style="width:15px;height:15px;"></i>
+        ${meta.label}
+        <span class="tab-count">${counts[key] || 0}</span>
+      </button>
+    `).join('');
+    container.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.onclick = () => {
+        this.activeCategory = btn.dataset.cat;
+        this.renderTabs();
+        this.renderTools();
+      };
+    });
+    QD.refreshIcons();
+  },
+
+  renderTools() {
+    const grid = document.getElementById('toolsGrid');
+    const meta = document.getElementById('resultsMeta');
+    const q = this.searchQuery.trim().toLowerCase();
+
+    const filtered = window.TOOLS_CATALOG.filter(t => {
+      const catOk = this.activeCategory === 'all' || t.category === this.activeCategory;
+      const qOk = !q || t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || t.category.toLowerCase().includes(q);
+      return catOk && qOk;
+    });
+
+    meta.textContent = `Showing ${filtered.length} of ${window.TOOLS_CATALOG.length} tools`;
+
+    if (!filtered.length) {
+      grid.innerHTML = `
+        <div class="empty-state">
+          <i data-lucide="search-x" style="width:36px;height:36px;margin-bottom:0.5rem;"></i>
+          <h3>No tools matched "${QD.escapeHtml(this.searchQuery)}"</h3>
+          <p>Try searching for "merge", "OCR", "compress", "watermark", "Excel", or "passport".</p>
+        </div>
+      `;
+      QD.refreshIcons();
+      return;
+    }
+
+    grid.innerHTML = filtered.map(t => {
+      const modePill = t.mode === 'live'
+        ? `<span class="pill pill-live">Live</span>`
+        : t.mode === 'pro'
+          ? `<span class="pill pill-pro">Pro Preview</span>`
+          : `<span class="pill pill-preview">Preview</span>`;
+      const catLabel = window.CATEGORY_META[t.category]?.label || t.category;
+      return `
+        <button class="tool-card cat-${t.category}" data-tool="${t.id}">
+          <div class="tool-card-top">
+            <div class="tool-icon"><i data-lucide="${t.icon}" style="width:21px;height:21px;"></i></div>
+            <div class="tool-badges">
+              <span class="pill pill-cat">${catLabel}</span>
+              ${modePill}
+            </div>
+          </div>
+          <div class="tool-title">${QD.escapeHtml(t.name)}</div>
+          <div class="tool-desc">${QD.escapeHtml(t.desc)}</div>
+          <div class="tool-footer">
+            <span>Open Tool</span>
+            <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+          </div>
+        </button>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('.tool-card').forEach(card => {
+      card.onclick = () => this.openTool(card.dataset.tool);
+    });
+    QD.refreshIcons();
+  },
+
+  openTool(id) {
+    const tool = window.TOOLS_CATALOG.find(t => t.id === id);
+    if (!tool) return;
+
+    const backdrop = document.getElementById('workspaceBackdrop');
+    const modalIcon = document.getElementById('modalIcon');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modeBadge = document.getElementById('modalModeBadge');
+    const body = document.getElementById('modalBody');
+
+    modalIcon.className = `tool-icon cat-${tool.category}`;
+    modalIcon.style.width = '40px';
+    modalIcon.style.height = '40px';
+    modalIcon.style.background = '';
+    const bgMap = {
+      pdf: 'linear-gradient(135deg,#f43f5e,#e11d48)',
+      word: 'linear-gradient(135deg,#3b82f6,#1d4ed8)',
+      excel: 'linear-gradient(135deg,#10b981,#047857)',
+      ppt: 'linear-gradient(135deg,#f97316,#c2410c)',
+      image: 'linear-gradient(135deg,#8b5cf6,#6d28d9)',
+      utility: 'linear-gradient(135deg,#06b6d4,#0369a1)'
+    };
+    modalIcon.style.background = bgMap[tool.category] || 'var(--primary)';
+    modalIcon.innerHTML = `<i data-lucide="${tool.icon}" style="width:20px;height:20px;"></i>`;
+
+    modalTitle.textContent = tool.name;
+    modalDesc.textContent = tool.desc;
+    modeBadge.className = `pill ${tool.mode === 'live' ? 'pill-live' : tool.mode === 'pro' ? 'pill-pro' : 'pill-preview'}`;
+    modeBadge.textContent = tool.mode === 'live' ? 'Live • Browser' : tool.mode === 'pro' ? 'Pro Preview' : 'Demo Preview';
+
+    body.innerHTML = '';
+    const handler =
+      window.PDF_HANDLERS[id] ||
+      window.IMAGE_HANDLERS[id] ||
+      window.OFFICE_HANDLERS[id] ||
+      window.UTIL_HANDLERS[id];
+
+    if (handler) {
+      handler(body, tool);
+    } else {
+      body.innerHTML = `<div class="notice-inline">Tool module "${QD.escapeHtml(id)}" is queued for implementation.</div>`;
+    }
+
+    backdrop.classList.add('open');
+    backdrop.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    QD.refreshIcons();
+  },
+
+  closeModal() {
+    const backdrop = document.getElementById('workspaceBackdrop');
+    backdrop.classList.remove('open');
+    backdrop.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  },
+
+  bindEvents() {
+    document.getElementById('themeToggleBtn').onclick = () => this.toggleTheme();
+    document.getElementById('brandHome').onclick = () => {
+      this.activeCategory = 'all';
+      this.searchQuery = '';
+      document.getElementById('toolSearch').value = '';
+      document.getElementById('searchClear').style.display = 'none';
+      this.renderTabs();
+      this.renderTools();
+    };
+    document.getElementById('openHubBtn').onclick = () => this.openTool('universal-hub');
+
+    const search = document.getElementById('toolSearch');
+    const clearBtn = document.getElementById('searchClear');
+    search.addEventListener('input', () => {
+      this.searchQuery = search.value;
+      clearBtn.style.display = search.value ? 'grid' : 'none';
+      this.renderTools();
+    });
+    clearBtn.onclick = () => {
+      search.value = '';
+      this.searchQuery = '';
+      clearBtn.style.display = 'none';
+      this.renderTools();
+      search.focus();
+    };
+
+    document.getElementById('closeModalBtn').onclick = () => this.closeModal();
+    document.getElementById('workspaceBackdrop').addEventListener('click', e => {
+      if (e.target.id === 'workspaceBackdrop') this.closeModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        this.closeModal();
+        this.toggleHistory(false);
+      }
+    });
+
+    document.getElementById('historyToggleBtn').onclick = () => this.toggleHistory(true);
+    document.getElementById('closeHistoryBtn').onclick = () => this.toggleHistory(false);
+    document.getElementById('historyBackdrop').onclick = () => this.toggleHistory(false);
+  },
+
+  toggleHistory(open) {
+    document.getElementById('historyDrawer').classList.toggle('open', open);
+    document.getElementById('historyBackdrop').classList.toggle('open', open);
+  }
+};
+
+document.addEventListener('DOMContentLoaded', () => window.APP.init());
+
+
+
+</script>
+</body>
+</html>
